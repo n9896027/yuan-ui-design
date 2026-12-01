@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuan UI Components 2.7</title>
+  <link rel="stylesheet" href="../../components/yuan-ui/components.css">
+</head>
+<body>
+  <main class="yuan-demo">
+    <header class="yuan-demo__header">
+      <p class="yuan-demo__eyebrow">Yuan UI Components / 2.7</p>
+      <h1>让滚动说明任务。</h1>
+      <p class="yuan-demo__lede">四个可以直接复制的无依赖组件。断点导航保持阅读顺序，CTA 提供真实状态，shader 有静态回退，页脚把下一步和来源收好。</p>
+    </header>
+
+    <yuan-scroll-steps class="yuan-scroll-steps" aria-label="现场复核步骤">
+      <nav class="yuan-scroll-steps__rail" aria-label="步骤进度">
+        <button class="yuan-scroll-steps__link" type="button" data-yuan-step-link="现场" aria-current="step">现场</button>
+        <button class="yuan-scroll-steps__link" type="button" data-yuan-step-link="读数">读数</button>
+        <button class="yuan-scroll-steps__link" type="button" data-yuan-step-link="下一步">下一步</button>
+      </nav>
+      <section id="现场" class="yuan-scroll-steps__panel" data-yuan-step="现场" tabindex="-1">
+        <div><p class="yuan-demo__eyebrow">01 / 现场</p><h2>先确认对象。</h2><p>滚动断点只改变当前位置，正文仍然可以用键盘和触控到达。</p></div>
+        <div class="yuan-scroll-steps__evidence"><span>观察对象</span><strong>潮线记录</strong><span>东岬 · 11 月 16 日</span></div>
+      </section>
+      <section id="读数" class="yuan-scroll-steps__panel" data-yuan-step="读数" tabindex="-1">
+        <div><p class="yuan-demo__eyebrow">02 / 读数</p><h2>再看证据。</h2><p>07:25 的两份记录相差 9 cm。数字和来源保持在同一阅读路径。</p></div>
+        <div class="yuan-scroll-steps__evidence"><span>07:25 / 差值</span><strong>+9 cm</strong><span>手写 56 cm · 录入 65 cm</span></div>
+      </section>
+      <section id="下一步" class="yuan-scroll-steps__panel" data-yuan-step="下一步" tabindex="-1">
+        <div><p class="yuan-demo__eyebrow">03 / 下一步</p><h2>留下决定。</h2><p>主动作的结果进入 live region，按钮状态可以被键盘和辅助技术发现。</p><yuan-cta data-demo-delay="120" data-success-message="已加入复核队列，结果已显示在当前记录下。"><button class="yuan-cta" type="button">加入复核队列</button><p class="yuan-cta__status" data-yuan-cta-status aria-live="polite"></p></yuan-cta></div>
+        <div class="yuan-scroll-steps__evidence"><span>状态</span><strong>待复核</strong><span>点击后保留当前记录</span></div>
+      </section>
+    </yuan-scroll-steps>
+
+    <yuan-shader-surface class="yuan-shader-surface" max-dpr="2" data-license-ref="own" aria-label="可暂停的动效背景">
+      <div class="yuan-shader-surface__fallback">Reduced Motion、不可用 WebGL 或离屏时显示的静态背景</div>
+    </yuan-shader-surface>
+
+    <yuan-footer class="yuan-footer">
+      <div><h2>东岬潮线观察站</h2><p>组件示例只使用本地内容。替换真实产品内容时，请同步检查目的地、状态和来源。</p></div>
+      <div class="yuan-footer__groups">
+        <div class="yuan-footer__group"><h3>继续</h3><ul><li><a href="#现场">回到现场</a></li><li><a href="#读数">查看读数</a></li></ul></div>
+        <div class="yuan-footer__group"><h3>说明</h3><ul><li><a href="../../components/yuan-ui/README.md">组件用法</a></li><li><a href="../../components/yuan-ui/components.js">运行时代码</a></li></ul></div>
+        <div class="yuan-footer__group"><h3>边界</h3><ul><li><a href="../../skills/yuan-ui-design/references/motion-composition.md">动效规范</a></li><li><a href="../../skills/yuan-ui-design/references/footer-cta-style.md">CTA 规范</a></li></ul></div>
+      </div>
+    </yuan-footer>
+  </main>
+  <script src="../../components/yuan-ui/components.js"></script>
+</body>
+</html>

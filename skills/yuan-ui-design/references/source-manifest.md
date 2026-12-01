@@ -1,5 +1,26 @@
 # Source Manifest and Maintenance
 
+v2.7.0-dev.1 核对于 2026-12-02。把 2.6 的滚动、shader、页脚和 CTA 规则落成无框架组件样例，并加入网页长页与产品 3D 的 local-runtime 案例。组件和案例使用自有内容，不包含第三方代码、截图或资产。
+
+## v2.7 本地组件与案例
+
+- [组件实现](../../../components/yuan-ui/README.md)、[组件样例](../../../examples/yuan-ui-components/index.html) 与 [组件契约](component-library.md)：核对 2026-12-02。包含 `yuan-scroll-steps`、`yuan-cta`、`yuan-footer` 和 `yuan-shader-surface`。shader surface 提供 WebGL2、DPR 上限、离屏/后台暂停、Reduced Motion 和静态回退，桌面、390px 移动、forced colors 与强制回退在本机 Chromium 中验证。
+- [网页长页案例](../../../benchmarks/yuan-2.7-cases/web-reading/index.html) 与 [产品 3D 案例](../../../benchmarks/yuan-2.7-cases/product-3d/index.html)：核对 2026-12-02。两个页面离线运行，分别覆盖滚动语义、CTA、页脚、3D 标注回退、配置保存状态和 390px 移动布局。它们是 `local-runtime` 证据，不证明生产 API、真实 GPU 性能或原生生命周期。
+
+v2.6.0-dev.1 核对于 2026-12-02。新增滚动/动效/shader 配方、单组件与 section 契约、页脚/CTA 评审和真实产品风格提炼边界。ScrollTide 页面当前公开计数会变化，不能把用户曾看到的 600+ prompts / 200+ components 当作当前事实；本轮只记录页面结构和可迁移方法。
+
+## v2.6 参考库核对
+
+- [ScrollTide](https://www.scrolltide.co/)、[components](https://www.scrolltide.co/components)、[sections](https://www.scrolltide.co/sections)、[UI](https://www.scrolltide.co/ui)、[MCP](https://www.scrolltide.co/mcp)、[terms](https://www.scrolltide.co/terms)：核对 2026-12-01。页面按组件、section、UI 和 shader 分组，强调单个可放回现有页面的 prompt/代码入口、筛选和真实数据形状。公开计数是易变的展示信息，不作为 Yuan 的能力承诺。付费内容按其条款使用，禁止再分发 prompt、模板、营销素材或建立竞品库。
+- [ScrollShaders](https://scrollshaders.com/)、[license](https://scrollshaders.com/license)、[grain bloom recipe](https://scrollshaders.com/shaders/grain-gradients/grain-bloom)：核对 2026-12-01。可迁移字段包括 renderer、WebGL2、依赖、时长、FPS、帧数、无缝循环、MP4/PNG 回退、customizer、DPR、offscreen pause 和 reduced motion。其许可边界禁止再分发、重新包装或用于 AI 训练、微调和评测。
+- [Footer Design](https://www.footer.design/)、[info](https://www.footer.design/info)：核对 2026-12-01。按 Typographic、Grid、Animated、Cards 等标签筛选真实站点并保留回链；站点是策展项目，不提供可复制的品牌、截图、Logo 或源码许可。
+- [CTA.gallery](https://www.cta.gallery/)、[CTA tips](https://www.cta.gallery/cta-tips)：核对 2026-12-01。按 Button、Download、Form、Newsletter、Pricing 等类型以及行业和模式筛选；文案提示强调具体动词、收益、真实风险说明、首屏主动作和 A/B 验证。截图版权归各自权利人。
+- [Refero Styles](https://styles.refero.design/)、[Apple iPhone Duo example](https://styles.refero.design/style/a73148b9-449b-42cd-9f38-86ef694f500e)：核对 2026-12-01。公开页把颜色、字体、间距、组件和 DESIGN.md 归纳为 AI 可读风格，且明确测量已归一化、角色是推断、HTML 是重建。只能作为 `observed`/`inferred`/`unknown` 的启发式参考，不称为原品牌规范，不复制品牌资产或原站文案。
+
+v2.5.0-dev.5 核对于 2026-11-25。更新首稿的内容编排和同一批对象的状态核对。方法依据来自肖像观察和工具归还任务，另用潮尺读数复核测试迁移。外部协议和规范未在本轮更新。
+
+v2.5.0-dev.2 核对于 2026-11-24。既有屏幕的分级诊断与分层精修改编自 Damir Sokolovsky 的 Unslop，固定提交 `620163eedb3529d9cd23a3994ed8d287d06f760d`。[改编范围、作者与 CC BY 4.0 许可](unslop.md#来源与改编)
+
 v2.4.0 平台与空间交互审阅（2026-11-24）。平台导航依据 [Android 导航原则](https://developer.android.com/guide/navigation/principles)，PWA 安装与启动依据 [MDN 安装指南](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)。模型显示与加载参考 [model-viewer 实例](https://modelviewer.dev/examples/loading/)，头显输入与舒适度参考 [Apple visionOS 设计指南](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos)。具体能力按目标宿主和版本验证。
 
 v2.3.0 审阅：2026-11-24。WCAG/ARIA、Web Vitals、DTCG 与既有 AI 协议结论沿用同日 v2.1 核对，视觉方法来源保留 v2.2 的固定 Huashu 快照。此次增量来自已有 React 仓库的本地保存/恢复实施，并核对 React 官方 Effect 与状态更新说明，以及 PDF.js 已安装 6.2.108 类型与官方 API 的资源清理所有者；不扩展外部协议结论。检索日期不是规范或产品发布日期。
