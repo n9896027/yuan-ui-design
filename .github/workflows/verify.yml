@@ -49,6 +49,8 @@ jobs:
           node benchmarks/return-desk-polish/check.cjs "$RUNNER_TEMP/return-desk"
       - name: Verify tide reading review and local write recovery
         run: node benchmarks/tide-reading/check.cjs "$RUNNER_TEMP/tide-reading"
+      - name: Verify semantic scroll composition and reduced motion
+        run: npm run test:motion-composition
       - name: Verify editable slides and rendered programme assets
         run: python3 examples/silent-programme/check.py
       - name: Check protected picture regions across three layouts

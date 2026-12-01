@@ -1,5 +1,15 @@
 # Source Manifest and Maintenance
 
+v2.6.0-dev.1 核对于 2026-12-02。新增滚动/动效/shader 配方、单组件与 section 契约、页脚/CTA 评审和真实产品风格提炼边界。ScrollTide 页面当前公开计数会变化，不能把用户曾看到的 600+ prompts / 200+ components 当作当前事实；本轮只记录页面结构和可迁移方法。
+
+## v2.6 参考库核对
+
+- [ScrollTide](https://www.scrolltide.co/)、[components](https://www.scrolltide.co/components)、[sections](https://www.scrolltide.co/sections)、[UI](https://www.scrolltide.co/ui)、[MCP](https://www.scrolltide.co/mcp)、[terms](https://www.scrolltide.co/terms)：核对 2026-12-01。页面按组件、section、UI 和 shader 分组，强调单个可放回现有页面的 prompt/代码入口、筛选和真实数据形状。公开计数是易变的展示信息，不作为 Yuan 的能力承诺。付费内容按其条款使用，禁止再分发 prompt、模板、营销素材或建立竞品库。
+- [ScrollShaders](https://scrollshaders.com/)、[license](https://scrollshaders.com/license)、[grain bloom recipe](https://scrollshaders.com/shaders/grain-gradients/grain-bloom)：核对 2026-12-01。可迁移字段包括 renderer、WebGL2、依赖、时长、FPS、帧数、无缝循环、MP4/PNG 回退、customizer、DPR、offscreen pause 和 reduced motion。其许可边界禁止再分发、重新包装或用于 AI 训练、微调和评测。
+- [Footer Design](https://www.footer.design/)、[info](https://www.footer.design/info)：核对 2026-12-01。按 Typographic、Grid、Animated、Cards 等标签筛选真实站点并保留回链；站点是策展项目，不提供可复制的品牌、截图、Logo 或源码许可。
+- [CTA.gallery](https://www.cta.gallery/)、[CTA tips](https://www.cta.gallery/cta-tips)：核对 2026-12-01。按 Button、Download、Form、Newsletter、Pricing 等类型以及行业和模式筛选；文案提示强调具体动词、收益、真实风险说明、首屏主动作和 A/B 验证。截图版权归各自权利人。
+- [Refero Styles](https://styles.refero.design/)、[Apple iPhone Duo example](https://styles.refero.design/style/a73148b9-449b-42cd-9f38-86ef694f500e)：核对 2026-12-01。公开页把颜色、字体、间距、组件和 DESIGN.md 归纳为 AI 可读风格，且明确测量已归一化、角色是推断、HTML 是重建。只能作为 `observed`/`inferred`/`unknown` 的启发式参考，不称为原品牌规范，不复制品牌资产或原站文案。
+
 v2.5.0-dev.5 核对于 2026-11-25。更新首稿的内容编排和同一批对象的状态核对。方法依据来自肖像观察和工具归还任务，另用潮尺读数复核测试迁移。外部协议和规范未在本轮更新。
 
 v2.5.0-dev.2 核对于 2026-11-24。既有屏幕的分级诊断与分层精修改编自 Damir Sokolovsky 的 Unslop，固定提交 `620163eedb3529d9cd23a3994ed8d287d06f760d`。[改编范围、作者与 CC BY 4.0 许可](unslop.md#来源与改编)

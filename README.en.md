@@ -8,7 +8,7 @@ A Codex skill for designing and repairing product interfaces. Give it a product 
 
 ## Install in Codex
 
-The command below installs the public **2.4.0** snapshot. This development branch contains **2.5.0-dev.5**. To install it locally, copy `skills/yuan-ui-design` from the current checkout into your Codex skills directory. Check for local edits before replacing an existing installation.
+The command below installs the public **2.4.0** snapshot. This development branch contains **2.6.0-dev.1**. To install it locally, copy `skills/yuan-ui-design` from the current checkout into your Codex skills directory. Check for local edits before replacing an existing installation.
 
 ```text
 Use $skill-installer to install https://github.com/n9896027/yuan-ui-design/tree/4aa790d86e4c5e28df10ba43a793c2081aa15bc1/skills/yuan-ui-design
@@ -22,11 +22,13 @@ $yuan-ui-design Review our work-order editor on a phone. Make sure the full devi
 
 For a manual install, copy the `skills/yuan-ui-design` directory from the [2.4.0 snapshot](https://github.com/n9896027/yuan-ui-design/tree/4aa790d86e4c5e28df10ba43a793c2081aa15bc1) into `${CODEX_HOME:-$HOME/.codex}/skills/`. Compare any existing local customizations before replacing them.
 
-## Try the 2.5 development examples
+## Try the 2.6 development examples
 
 Download the checkout and keep each HTML file with its assets. Locate three adjacent connectors in the [device photo](examples/device-inspection/index.html), then rotate the [3D schematic](examples/port-configurator/index.html), resolve a conflicting accessory choice, save and reopen. The [subtitle exercise](skills/yuan-ui-design/evals/subtitle-persistence/README.md) includes the original data loss and a working editor. One film programme supplies an [offline event page](examples/silent-programme/output/programme.html), an [editable PowerPoint deck](examples/silent-programme/output/programme.pptx) and a [WeChat mini-program project](examples/silent-programme/wechat/README.md).
 
 The [SwiftUI inspection app](examples/native-inspection/README.md) builds for the iOS Simulator SDK and stores photos and drafts locally. Camera capture and background recovery still need device testing. OpenClaw successfully discovered the skill metadata in an isolated offline workspace.
+
+The [scroll composition benchmark](benchmarks/motion-composition/index.html) exercises three semantic checkpoints, a keyboard-reachable CTA and a reduced-motion path. Read the [motion and shader contract](skills/yuan-ui-design/references/motion-composition.md) and the [footer, CTA and style-reference contract](skills/yuan-ui-design/references/footer-cta-style.md) before adapting gallery patterns. The [source manifest](skills/yuan-ui-design/references/source-manifest.md) records volatile counts and license boundaries.
 
 ## Image composition in practice
 
