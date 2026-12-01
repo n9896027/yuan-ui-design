@@ -2,12 +2,12 @@
 name: yuan-ui-design
 description: 设计、实现或审计产品 UI，可按 Unslop 方法为已有界面去除模板感、精修视觉。适用于网站与 Web App、原生移动及桌面 App、后台与编辑器、AI/agent 界面、设计系统、互动教学及产品 3D，也支持基于同一份内容交付网页、演示稿与社交图文。根据使用场景设计视觉与操作，在目标宿主验证。纯图片或模型资产制作、纯后端和商业品牌复刻不在范围内。
 metadata:
-  version: "2.6.0-dev.1"
+  version: "2.7.0-dev.1"
   last-reviewed: "2026-12-02"
   short-description: Build distinct, truthful, accessible product UI
 ---
 
-# Yuan-UI-design v2.6.0-dev.1
+# Yuan-UI-design v2.7.0-dev.1
 
 Yuan-UI-design 学习可公开复用的产品设计方法，视觉方向来自当前产品的任务、内容与设计系统。目标不是“做得像某个 AI 产品”，而是把真实产品任务变成有辨识度、可操作、可验证的界面。
 
@@ -37,6 +37,7 @@ Yuan-UI-design 学习可公开复用的产品设计方法，视觉方向来自�
 - 运行时模型动态组合界面，或要选择 A2UI、AG-UI、MCP Apps 接入方案：再读 [references/generative-ui.md](references/generative-ui.md)。
 - 有滚动驱动叙事、shader、WebGL 背景、长页面动效或 3D 过渡：读 [references/motion-composition.md](references/motion-composition.md)。先定义语义断点、静态路径和运行时配方，再选实现技术。
 - 需要页脚、CTA、参考真实产品风格或把视觉参考转换成设计系统：读 [references/footer-cta-style.md](references/footer-cta-style.md)。保留来源、推断范围和许可边界，不把聚合站内容当成官方规范。
+- 需要直接复制或 import 滚动步骤、CTA、页脚、shader surface，或要分别设计网页、Web App、原生 App 和产品 3D：读 [references/component-library.md](references/component-library.md)。按宿主接入真实状态、路由、后台恢复和回退能力。
 - Web 或混合应用的网页部分实现或正式声称无障碍、响应式或性能结果：读 [references/accessibility-performance.md](references/accessibility-performance.md)。
 - 用户要看清物件、配置或编辑对象、按空间关系导航，或交付 XR 体验：读 [references/spatial-product-ui.md](references/spatial-product-ui.md)。按任务组合宿主与空间规则。品牌 WebGL 首屏可在本机有 `webgl-landing-steering` 时补充视觉方向。
 - 教学、训练或模拟中要让学习者操作并理解因果时，读 [references/immersive-learning.md](references/immersive-learning.md)。Canvas 或 WebGL 技术选型本身不决定教学流程。

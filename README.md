@@ -8,7 +8,7 @@
 
 ## 安装到 Codex
 
-下面的安装链接固定到公开的 **2.4.0**。本开发分支提供 **2.6.0-dev.1**，下载当前分支后可按下方步骤手动安装。
+下面的安装链接固定到公开的 **2.4.0**。本开发分支提供 **2.7.0-dev.1**，下载当前分支后可按下方步骤手动安装。
 
 ```text
 请用 $skill-installer 安装 https://github.com/n9896027/yuan-ui-design/tree/4aa790d86e4c5e28df10ba43a793c2081aa15bc1/skills/yuan-ui-design
@@ -27,7 +27,7 @@ $yuan-ui-design 检查工单编辑页。手机上要能看清设备全名、编�
 
 </details>
 
-## 试用 2.6 开发版
+## 试用 2.7 开发版
 
 克隆或下载整个开发版本后，可在本机打开下面的页面。保留 HTML 旁的资源目录。OpenClaw 已在隔离工作区通过离线发现读取技能名称和说明，完整设计任务尚待跨宿主复验。
 
@@ -40,8 +40,10 @@ $yuan-ui-design 检查工单编辑页。手机上要能看清设备全名、编�
 | 一个场次能否同步出不同格式 | 查看[节目页](examples/silent-programme/output/programme.html)、[可编辑演示稿](examples/silent-programme/output/programme.pptx)和[微信小程序工程](examples/silent-programme/wechat/README.md)。[整套成品与重建说明](examples/silent-programme/README.md)含三张真实剧照与宣传短片。 |
 | 原生 App 怎样保存巡检记录 | 打开 [SwiftUI 巡检工程](examples/native-inspection/README.md)。iOS SDK 已编译出 App 包，真机相机与后台恢复待验。 |
 | 滚动叙事和动效回退是否真实 | 打开[滚动组合基准](benchmarks/motion-composition/index.html)，滚动三个语义断点，切换 Reduced Motion，再用键盘到达主动作。[配方与验收](skills/yuan-ui-design/references/motion-composition.md) |
+| 组件是否能直接复制 | 打开[无框架组件样例](examples/yuan-ui-components/index.html)，检查滚动步骤、CTA、shader 静态回退和页脚回链。[组件契约](skills/yuan-ui-design/references/component-library.md) |
+| 真实网页与产品 3D 案例 | 打开[2.7 案例组](benchmarks/yuan-2.7-cases/README.md)，分别验证研究长页与 3D 配置器的主动作和移动布局。 |
 
-2.6 把参考库里的方法拆成可执行契约：单组件/单 section 的输入和状态槽位、滚动语义断点、shader 的回退和暂停字段、页脚/CTA 类型，以及带来源和推断标记的真实产品风格提炼。[滚动与 shader 规范](skills/yuan-ui-design/references/motion-composition.md) · [页脚、CTA 与风格规范](skills/yuan-ui-design/references/footer-cta-style.md) · [来源清单](skills/yuan-ui-design/references/source-manifest.md)
+2.7 在这些规范上增加可复制组件和真实案例，涵盖网页长页、Web App 状态、产品 3D 回退以及移动端验收。[组件库](skills/yuan-ui-design/references/component-library.md) · [2.7 案例](benchmarks/yuan-2.7-cases/README.md) · [来源清单](skills/yuan-ui-design/references/source-manifest.md)
 
 ## 配图构图实测
 

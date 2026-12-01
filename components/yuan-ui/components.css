@@ -1,0 +1,69 @@
+:root {
+  --yuan-ink: #1c2421;
+  --yuan-muted: #68736d;
+  --yuan-paper: #f4f1e8;
+  --yuan-panel: #fbfaf5;
+  --yuan-line: #cbd2c9;
+  --yuan-accent: #d9ef72;
+  --yuan-accent-ink: #182116;
+  --yuan-focus: #226c68;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--yuan-ink);
+  background: var(--yuan-paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--yuan-paper); }
+button, a { font: inherit; }
+
+.yuan-demo { max-width: 1080px; margin: auto; padding: 2rem 1.25rem 4rem; }
+.yuan-demo__header { display: grid; gap: .65rem; border-bottom: 1px solid var(--yuan-line); padding-bottom: 2rem; }
+.yuan-demo__eyebrow { margin: 0; color: var(--yuan-muted); font: 700 .72rem/1.2 ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
+.yuan-demo h1 { max-width: 11ch; margin: 0; font-size: clamp(3rem, 9vw, 7rem); line-height: .9; letter-spacing: -.07em; }
+.yuan-demo__lede { max-width: 38rem; margin: 0; color: var(--yuan-muted); font-size: 1.05rem; }
+
+.yuan-scroll-steps { margin-top: 3rem; display: grid; gap: 2rem; }
+.yuan-scroll-steps__rail { position: sticky; top: 1rem; z-index: 2; display: flex; gap: .5rem; padding: .45rem; border: 1px solid var(--yuan-line); border-radius: 99px; background: #f4f1e8e8; backdrop-filter: blur(8px); }
+.yuan-scroll-steps__link { flex: 1; min-height: 2.5rem; border: 0; border-radius: 99px; background: transparent; color: var(--yuan-muted); cursor: pointer; }
+.yuan-scroll-steps__link[aria-current="step"] { background: var(--yuan-ink); color: var(--yuan-panel); }
+.yuan-scroll-steps__link:focus-visible, .yuan-cta:focus-visible, .yuan-footer a:focus-visible { outline: 3px solid var(--yuan-focus); outline-offset: 3px; }
+.yuan-scroll-steps__panel { min-height: 58vh; display: grid; grid-template-columns: 1fr .8fr; gap: 2rem; align-items: center; padding: 3rem 0; border-bottom: 1px solid var(--yuan-line); scroll-margin-top: 5rem; }
+.yuan-scroll-steps__panel h2 { max-width: 9ch; margin: .5rem 0 1rem; font-size: clamp(2.2rem, 6vw, 5rem); line-height: .93; letter-spacing: -.06em; }
+.yuan-scroll-steps__panel p { max-width: 34rem; color: var(--yuan-muted); line-height: 1.65; }
+.yuan-scroll-steps__evidence { padding: 1.5rem; border: 1px solid var(--yuan-line); background: var(--yuan-panel); }
+.yuan-scroll-steps__evidence strong { display: block; font: 700 2.4rem/1 ui-monospace, monospace; }
+.yuan-cta { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; margin-top: 1rem; padding: .7rem 1.1rem; border: 1px solid var(--yuan-ink); border-radius: 99px; background: var(--yuan-accent); color: var(--yuan-accent-ink); font-weight: 750; cursor: pointer; }
+.yuan-cta[data-state="success"] { background: var(--yuan-ink); color: var(--yuan-panel); }
+.yuan-cta[data-state="error"] { border-color: #a73e2e; background: #f2c8bb; }
+.yuan-cta[data-state="loading"], .yuan-cta:disabled { cursor: wait; opacity: .68; }
+.yuan-cta__status { min-height: 1.5rem; margin: .7rem 0 0; color: var(--yuan-muted); font-size: .9rem; }
+.yuan-shader-surface { position: relative; min-height: 12rem; overflow: hidden; border: 1px solid var(--yuan-line); background: linear-gradient(135deg, #d9ef72, #8bc8c0 55%, #1c2421); }
+.yuan-shader-surface canvas, .yuan-shader-surface__fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.yuan-shader-surface__fallback { display: grid; place-items: center; padding: 1rem; color: var(--yuan-panel); background: radial-gradient(circle at 30% 25%, #d9ef72 0 8%, transparent 36%), linear-gradient(135deg, #1c2421, #226c68); text-align: center; }
+.yuan-shader-surface[data-state="webgl"] .yuan-shader-surface__fallback { display: none; }
+
+.yuan-footer { display: grid; grid-template-columns: 1.3fr 2fr; gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--yuan-ink); }
+.yuan-footer h2 { margin: 0; font-size: 1.15rem; }
+.yuan-footer p { max-width: 26rem; color: var(--yuan-muted); }
+.yuan-footer__groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.yuan-footer__group h3 { margin: 0 0 .6rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.yuan-footer ul { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.yuan-footer a { color: var(--yuan-muted); text-underline-offset: .2em; }
+.yuan-footer a:hover { color: var(--yuan-ink); }
+
+@media (max-width: 680px) {
+  .yuan-demo { padding-inline: 1rem; }
+  .yuan-scroll-steps__rail { overflow-x: auto; }
+  .yuan-scroll-steps__link { flex: 0 0 auto; padding-inline: .9rem; }
+  .yuan-scroll-steps__panel { min-height: 70vh; grid-template-columns: 1fr; padding-block: 2.25rem; }
+  .yuan-footer, .yuan-footer__groups { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+@media (forced-colors: active) {
+  .yuan-scroll-steps__link[aria-current="step"], .yuan-cta { border: 2px solid ButtonText; }
+}
