@@ -1,5 +1,17 @@
 # Source Manifest and Maintenance
 
+v2.7.0-dev.2 核对于 2026-12-05。吸收外部 Google 规范与工程检查的兼容子集：`DESIGN.md` 机读+人读契约与 `lint/diff/export`（[footer-cta-style.md](footer-cta-style.md)）、多框架 Token 盘点路径与线上采样不可信数据边界、落地页开篇与 `<=3` 档字号/`tabular-nums` 纪律（[visual-quality.md](visual-quality.md)）、孤立表单控件与移动端 `48×48 CSS px` 触控热区基线（[accessibility-performance.md](accessibility-performance.md)、[verification.md](verification.md) 与 [a11y-dom-checks.mjs](../scripts/a11y-dom-checks.mjs)），并保留 `modern-web-guidance` 按需离线检索入口。
+
+## v2.7.0-dev.2 外部规范与局部吸收核对（2026-12-05）
+
+| 来源 | 固定提交与许可 | 吸收子集与明确拒绝项 |
+| --- | --- | --- |
+| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | `db977b3c1d1f309269f43d5d17ae828d54bd6ae3` · Apache-2.0 | 吸收 YAML+Markdown `DESIGN.md` 格式及 `lint/diff/export` 工作流；不强制覆盖已有 CSS/Tailwind 单一真值，拒绝照搬示例 `Atmospheric Glass` 的深蓝毛玻璃外壳。 |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | `15545974e710467808243266def9f8e6184a3678` · Apache-2.0 | 仅吸收 `extract-design-md` 的多框架源码盘点路径与线上 URL 不可信数据/`observed` 边界；不引入 Stitch MCP 插件与 `enhance-prompt`。 |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | `6a5e364114af46a31afd64f833a41e3d83271da6` · Apache-2.0 | 仅吸收 `gemini-frontend-design` 的落地页开篇、`<=3` 档正文字号+`>=13px`+`tabular-nums` 及去胶囊眉标/`01` 编号纪律；拒绝整包覆盖、未授权付费生图与英文禁 `em-dash`（保护中文 `——`）。 |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `9eb7c2884b645e85d6da1731fcaa96f5146f01a6` · Apache-2.0 | 在宿主作为独立离线按需检索技能接入，提供 `modern-web-guidance` 原语查阅指针；移除上游“所有 HTML/CSS 必须先拦截执行”的全局规则。 |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | `dff6128a7aca57ad2b8655285adeacd00a1b4d5f` · Apache-2.0 | 仅借鉴 `a11y-debugging` 的孤立表单输入扫描、`viewport` zoom 锁定与 `48×48px` 移动端热区建议，落成无头 Playwright 本地脚本 `a11y-dom-checks.mjs`；不引入 `chrome-devtools-mcp` 工具依赖。 |
+
 v2.7.0-dev.1 核对于 2026-12-02。把 2.6 的滚动、shader、页脚和 CTA 规则落成无框架组件样例，并加入网页长页与产品 3D 的 local-runtime 案例。组件和案例使用自有内容，不包含第三方代码、截图或资产。
 
 ## v2.7 本地组件与案例

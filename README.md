@@ -8,7 +8,7 @@
 
 ## 安装到 Codex
 
-下面的安装链接固定到公开的 **2.4.0**。本开发分支提供 **2.7.0-dev.1**，下载当前分支后可按下方步骤手动安装。
+下面的安装链接固定到公开的 **2.4.0**。本开发分支提供 **2.7.0-dev.2**，下载当前分支后可按下方步骤手动安装。
 
 ```text
 请用 $skill-installer 安装 https://github.com/n9896027/yuan-ui-design/tree/4aa790d86e4c5e28df10ba43a793c2081aa15bc1/skills/yuan-ui-design

@@ -8,7 +8,7 @@ A Codex skill for designing and repairing product interfaces. Give it a product 
 
 ## Install in Codex
 
-The command below installs the public **2.4.0** snapshot. This development branch contains **2.7.0-dev.1**. To install it locally, copy `skills/yuan-ui-design` from the current checkout into your Codex skills directory. Check for local edits before replacing an existing installation.
+The command below installs the public **2.4.0** snapshot. This development branch contains **2.7.0-dev.2**. To install it locally, copy `skills/yuan-ui-design` from the current checkout into your Codex skills directory. Check for local edits before replacing an existing installation.
 
 ```text
 Use $skill-installer to install https://github.com/n9896027/yuan-ui-design/tree/4aa790d86e4c5e28df10ba43a793c2081aa15bc1/skills/yuan-ui-design

@@ -9,11 +9,11 @@
 至少检查：
 
 - 页面标题、语言、landmarks、heading 顺序和跳转路径；
-- 控件的 accessible name、role、value、description 和错误关联；
+- 控件的 accessible name、role、value、description 和错误关联；所有非隐藏 `input`、`select`、`textarea` 必须具备显式 `<label>`、`aria-label` 或 `aria-labelledby`，不得仅靠 `placeholder` 充当标签；
 - 完整键盘主链、可见 focus、无键盘陷阱，关闭 overlay 后焦点回到合理位置；
 - sticky header、footer、cookie banner、drawer 或 toast 不完全遮住当前焦点；
 - 拖拽功能有单指非拖拽替代，除非拖拽本质上不可替代；
-- pointer target 至少 24×24 CSS px，或符合 WCAG 2.2 的间距/等价控件等例外；产品可选择更宽松的触控目标；
+- pointer target 至少满足 WCAG 2.2 AA 的 `24×24 CSS px`（符合 WCAG 2.2 的行内正文链接、间距或等价控件等例外除外）；面向移动端与触屏的主操作建议达到 `48×48 CSS px`（或具备不少于 `8px` 的防误触间距）；
 - 状态和图表不只靠颜色表达；文本与关键非文本元素具备足够对比；
 - 重要异步结果被合适地宣布，但不把每次动画或数值变化塞入 live region；
 - 图片、Canvas、SVG、3D 场景有与任务匹配的文本或结构化替代；装饰性内容不进入可访问名称。
