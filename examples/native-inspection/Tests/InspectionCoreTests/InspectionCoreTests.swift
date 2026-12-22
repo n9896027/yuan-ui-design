@@ -44,6 +44,35 @@ final class InspectionCoreTests: XCTestCase {
     XCTAssertNil(try store.load("W01"))
     XCTAssertEqual(state.status, .submitted)
   }
+  func testRejectInvalidWorkOrderPaths() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let store = try FileDraftStore(directory: root)
+    for id in ["", "../other", "a/b", ".", "dir\\file", "/outside"] {
+      XCTAssertThrowsError(try store.load(id))
+      XCTAssertThrowsError(try store.save(InspectionDraft(workOrderID: id)))
+      XCTAssertThrowsError(try store.remove(id))
+    }
+  }
+
+  func testRejectLinkedFilesAndDirectories() throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let store = try FileDraftStore(directory: root)
+    let target = root.appendingPathComponent("original")
+    try Data([42]).write(to: target)
+    let photo = UUID().uuidString + ".jpg"
+    for name in ["W02.json", photo] {
+      try FileManager.default.createSymbolicLink(at: root.appendingPathComponent(name), withDestinationURL: target)
+    }
+    XCTAssertThrowsError(try store.save(InspectionDraft(workOrderID: "W02")))
+    XCTAssertThrowsError(try store.loadPhoto(photo))
+    XCTAssertThrowsError(try store.discardPhoto(photo))
+    try FileManager.default.createDirectory(at: root.appendingPathComponent("W03.json"), withIntermediateDirectories: true)
+    XCTAssertThrowsError(try store.remove("W03"))
+    XCTAssertEqual(try Data(contentsOf: target), Data([42]))
+  }
+
   func testFileStoreRestoresJSONAndJPEGBytes() throws {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: directory) }

@@ -26,31 +26,50 @@ public final class FileDraftStore: DraftStore {
     self.directory = base
     try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
   }
-  private func draftURL(_ id: String) -> URL { directory.appendingPathComponent("\(id).json") }
+  private func fileURL(_ name: String) throws -> URL {
+    let url = directory.appendingPathComponent(name)
+    do {
+      let attrs = try FileManager.default.attributesOfItem(atPath: url.path)
+      guard attrs[.type] as? FileAttributeType == .typeRegular else {
+        throw CocoaError(.fileReadInvalidFileName)
+      }
+    } catch CocoaError.fileReadNoSuchFile {
+      // New drafts and photos do not yet exist.
+    }
+    return url
+  }
+  private func draftURL(_ id: String) throws -> URL {
+    guard !id.isEmpty, id.utf8.count <= 200,
+      id.unicodeScalars.allSatisfy({ CharacterSet.alphanumerics.contains($0) || $0 == "-" || $0 == "_" })
+    else { throw CocoaError(.fileReadInvalidFileName) }
+    return try fileURL("\(id).json")
+  }
   public func load(_ id: String) throws -> InspectionDraft? {
-    let url = draftURL(id)
+    let url = try draftURL(id)
     guard FileManager.default.fileExists(atPath: url.path) else { return nil }
-    return try JSONDecoder().decode(InspectionDraft.self, from: Data(contentsOf: url))
+    let draft = try JSONDecoder().decode(InspectionDraft.self, from: Data(contentsOf: url))
+    guard draft.workOrderID == id else { throw CocoaError(.fileReadCorruptFile) }
+    return draft
   }
   public func save(_ draft: InspectionDraft) throws {
     try JSONEncoder().encode(draft).write(to: draftURL(draft.workOrderID), options: .atomic)
   }
   public func remove(_ id: String) throws {
-    let url = draftURL(id)
+    let url = try draftURL(id)
     if FileManager.default.fileExists(atPath: url.path) {
       try FileManager.default.removeItem(at: url)
     }
   }
   public func savePhoto(_ data: Data) throws -> String {
     let name = UUID().uuidString + ".jpg"
-    try data.write(to: directory.appendingPathComponent(name), options: .atomic)
+    try data.write(to: fileURL(name), options: .withoutOverwriting)
     return name
   }
   private func photoURL(_ name: String) throws -> URL {
     guard name.hasSuffix(".jpg"), UUID(uuidString: String(name.dropLast(4))) != nil else {
       throw CocoaError(.fileReadCorruptFile)
     }
-    return directory.appendingPathComponent(name)
+    return try fileURL(name)
   }
   public func loadPhoto(_ name: String) throws -> Data { try Data(contentsOf: photoURL(name)) }
   public func discardPhoto(_ name: String) throws {
