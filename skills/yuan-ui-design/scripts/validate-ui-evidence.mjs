@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-import { access, readFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { readFile, realpath, stat } from "node:fs/promises";
+import { dirname, resolve, sep, isAbsolute } from "node:path";
 import process from "node:process";
 
 const evidenceLevels = new Set([
@@ -630,7 +630,7 @@ function printResult(structure, strictResult, report) {
 
 async function checkLocalEvidencePaths(report, reportPath) {
   const errors = [];
-  const baseDir = dirname(resolve(reportPath));
+  const baseDir = dirname(await realpath(reportPath));
   const paths = new Set();
 
   for (const check of report.checks ?? []) {
@@ -650,11 +650,18 @@ async function checkLocalEvidencePaths(report, reportPath) {
     if (isRemoteEvidenceUri(item) || /^data:/iu.test(item)) {
       continue;
     }
-    const localPath = resolve(baseDir, item);
+    if (isAbsolute(item) || /^(?:[a-z]:|file:)/i.test(item) || item.includes('\\') || item.split('/').includes('..')) {
+      errors.push("evidence path must stay relative to the report");
+      continue;
+    }
     try {
-      await access(localPath);
+      const localPath = await realpath(resolve(baseDir, item));
+      const info = await stat(localPath);
+      if (!localPath.startsWith(baseDir + sep) || !info.isFile() || !info.size) {
+        errors.push("expected a nonempty evidence file inside the report directory");
+      }
     } catch {
-      errors.push(`evidence path does not exist: ${localPath}`);
+      errors.push("evidence path does not exist");
     }
   }
 

@@ -19,6 +19,8 @@ jobs:
         run: node --version
       - name: Require nonempty test results
         run: python3 scripts/require-results.py unittest python3 scripts/test_require_results.py
+      - name: Check artifact and output boundaries
+        run: python3 scripts/require-results.py unittest python3 scripts/test_boundaries.py
       - name: Check package integrity
         run: python3 scripts/require-results.py script node scripts/check-repository.mjs
       - name: Run UI evidence self-test

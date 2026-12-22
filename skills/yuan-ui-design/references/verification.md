@@ -193,7 +193,7 @@ node scripts/validate-ui-evidence.mjs --strict --check-local-evidence --allow-re
 
 每个远程 evidence 或 assertion URI 必须和 `remoteEvidence` 中恰好一条记录完全相同；重复 URI、未登记 URI 和没有对应证据的记录都会失败。`limitations` 只能补充剩余边界，不能代替 `remoteEvidence`。脚本不抓取远程内容，`reviewMethod` 必须足以让验收者独立复核。
 
-脚本会拒绝：通过项没有方法/证据、交互项没有 DOM/state/network/persistence/replay 断言元数据、静态证据声称运行能力、必需类别或声明能力缺失，或实验室测量冒充 field。`--check-local-evidence` 只检查本地路径可访问，正式记录校验应启用它。它不限制路径根目录、不校验 hash/媒体内容、不收集证据，也不证明断言发生。不得用无关现有文件充当工件；验收者应独立核对工件、生成命令、构建身份和断言结果，必要时复跑。结构校验通过不能单独作为任务验收通过。
+脚本会拒绝：通过项没有方法/证据、交互项没有 DOM/state/network/persistence/replay 断言元数据、静态证据声称运行能力、必需类别或声明能力缺失，或实验室测量冒充 field。`--check-local-evidence` 要求非空普通文件，路径相对于报告目录，解析后仍须在目录内。正式记录校验应启用它。它不校验 hash/媒体内容、不收集证据，也不证明断言发生。不得用无关现有文件充当工件；验收者应独立核对工件、生成命令、构建身份和断言结果，必要时复跑。结构校验通过不能单独作为任务验收通过。
 
 ## 工件内容一致性（可选）
 

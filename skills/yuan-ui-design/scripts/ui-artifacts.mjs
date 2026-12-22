@@ -100,7 +100,7 @@ try {
     const relativeOutput=relative(await realpath(root),output).split(sep).join('/');
     if (manifest.files.some(file=>file.path===relativeOutput)) throw new Error('Manifest cannot include itself');
     await mkdir(dirname(output),{recursive:true});
-    await writeFile(output,JSON.stringify(manifest,null,2)+'\n');
+    await writeFile(output,JSON.stringify(manifest,null,2)+'\n', { flag: 'wx' });
     console.log('PASS recorded '+manifest.files.length+' artifacts');
   } else if (command==='check' && root && manifestPath && !names.length) {
     const count=await checkManifest(root,JSON.parse(await readFile(manifestPath,'utf8')));

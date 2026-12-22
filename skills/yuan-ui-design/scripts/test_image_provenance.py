@@ -101,6 +101,13 @@ class ImageProvenanceTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(dest.exists())
 
+    def test_portable_source_ids(self):
+        for ref in ["C:\\sample.png", "file:///tmp/sample.png", "%2Ftmp%2Fsample.png", "../sample.png", "~/sample.png"]:
+            with self.subTest(ref=ref), self.assertRaisesRegex(tool.ImageToolError, "portable"):
+                tool.main(["import-local", "--source", "input", "--dest", "unused-output.png",
+                           "--source-reference", ref, "--rights-note", "test", "--subject", "test",
+                           "--focal-intent", "test"])
+
     def test_absolute_reference_and_concurrent_target_are_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

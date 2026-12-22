@@ -2,7 +2,7 @@
 """Render the silent-programme example into reviewable, local media deliverables.
 
 The programme JSON remains the single source of truth.  This script creates the
-semantic HTML and editable-text PPTX; capture_silent_programme.mjs creates the
+semantic HTML and editable-text PPTX; capture-silent-programme.mjs creates the
 PDF and social raster/video derivatives from the generated HTML.
 """
 from __future__ import annotations
@@ -11,6 +11,7 @@ import argparse
 import base64
 import json
 import shutil
+import tempfile
 import subprocess
 import sys
 import hashlib
@@ -145,11 +146,14 @@ def image_attrs(film: dict, image: Path, frame_ratio: float) -> str:
 def credits(data: dict, source_dir: Path) -> list[dict]:
     rows = []
     for film in data["films"]:
-        image = (source_dir / film["image"]).resolve()
+        relative = Path(film["image"])
+        if relative.is_absolute() or ".." in relative.parts or relative.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
+            raise ValueError("Expected a relative JPEG or PNG path")
+        image = (source_dir / relative).resolve()
         if source_dir not in image.parents or not image.is_file():
             raise ValueError(f"film '{film.get('id', '?')}' image must exist inside the input directory: {film.get('image')}")
         provenance_path = image.with_name(image.name + ".provenance.json")
-        if not provenance_path.is_file():
+        if provenance_path.is_symlink() or not provenance_path.is_file():
             raise ValueError(f"film '{film.get('id', '?')}' is missing provenance sidecar: {provenance_path.name}")
         provenance = json.loads(provenance_path.read_text())
         expected_hash = provenance.get("asset", {}).get("sha256")
@@ -246,7 +250,20 @@ def main():
     parser.add_argument('--timeline', type=Path, help='Optional prior timeline.json: edit scene durations/order, then rerender.')
     parser.add_argument('--skip-capture', action='store_true', help='Generate only HTML, social HTML, PPTX and manifest.')
     args=parser.parse_args()
-    data_path=args.data.resolve(); source_dir=data_path.parent; out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
+    if args.out.is_symlink():
+        raise ValueError("Expected a regular output directory")
+    destination = args.out.resolve()
+    destination.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination) as staging:
+        render(args, Path(staging))
+        for generated in Path(staging).iterdir():
+            generated.replace(destination / generated.name)
+    print(f'Rendered {destination}')
+
+
+def render(args, out):
+    data_path = args.data.resolve()
+    source_dir = data_path.parent
     data=json.loads(data_path.read_text())
     ids = [film.get('id', '') for film in data.get('films', [])]
     if (len(ids) != len(set(ids)) or not ids or "cover" in ids
@@ -257,7 +274,7 @@ def main():
     timeline_data = json.loads(args.timeline.read_text()) if args.timeline else default_timeline
     scene_ids = [scene.get('id') for scene in timeline_data.get('scenes', [])]
     valid_ids = ['cover'] + ids
-    if set(scene_ids) != set(valid_ids) or len(scene_ids) != len(valid_ids) or any(not isinstance(scene.get('duration'), (int, float)) or not math.isfinite(scene['duration']) or scene['duration'] < 1 / 24 for scene in timeline_data.get('scenes', [])):
+    if set(scene_ids) != set(valid_ids) or len(scene_ids) != len(valid_ids) or any(type(scene.get('duration')) not in (int, float) or not math.isfinite(scene['duration']) or scene['duration'] < 1 / 24 for scene in timeline_data.get('scenes', [])):
         raise SystemExit('timeline.json must contain cover and each unique film.id once, with a finite duration of at least one frame (1/24 second)')
     (out/'programme.html').write_text(programme_html(data,source_dir,rows)); (out/'social-cover.html').write_text(social_html(data,source_dir,rows));
     for index, film in enumerate(data['films']): (out/f"social-{film['id']}.html").write_text(social_html(data,source_dir,rows,index))
@@ -301,5 +318,5 @@ def main():
             subprocess.run([ffmpeg,'-y','-ss', f'{math.floor(second * 1000000) / 1000000:.6f}','-i',str(out/'social.mp4'),'-frames:v','1',str(frame)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             manifest['timeline_frame_hashes'][label] = hashlib.sha256(frame.read_bytes()).hexdigest(); frame.unlink()
         (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print(f'Rendered {out}')
+
 if __name__ == '__main__': main()

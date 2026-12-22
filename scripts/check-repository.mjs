@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
-const textExtensions = new Set(['.cjs', '.css', '.html', '.js', '.json', '.md', '.mjs', '.py', '.txt', '.yaml', '.yml']);
+const textExtensions = new Set(['.cjs', '.css', '.html', '.js', '.json', '.md', '.mjs', '.py', '.txt', '.yaml', '.yml', '.swift', '.pbxproj', '.plist', '.patch', '.wxml', '.wxss', '.svg']);
 const ignoredDirectories = new Set(['.git', '.playwright-cli', '.serena', '__pycache__', 'node_modules']);
 
 function fail(message) {
@@ -17,7 +17,7 @@ function fail(message) {
 
 function withinRoot(path) {
   const rel = relative(root, path);
-  return rel === '' || (!rel.startsWith(`..${sep}`) && rel !== '..');
+  return rel === '' || (!isAbsolute(rel) && !rel.startsWith(`..${sep}`) && rel !== '..');
 }
 
 async function filesUnder(directory) {
@@ -86,7 +86,7 @@ function checkMarkdownLinks(markdownPath, source) {
     }
 
     const destination = resolve(dirname(markdownPath), decoded);
-    if (!withinRoot(destination)) {
+    if (!withinRoot(destination) || (existsSync(destination) && !withinRoot(realpathSync(destination)))) {
       fail(`${relative(root, markdownPath)} links outside the repository: ${target}`);
     } else if (!existsSync(destination)) {
       fail(`${relative(root, markdownPath)} has a missing local link: ${target}`);
@@ -108,7 +108,7 @@ async function checkProvenance(filePath, collectionName) {
       continue;
     }
     const assetPath = resolve(dirname(filePath), item.path);
-    if (!withinRoot(assetPath) || !existsSync(assetPath)) {
+    if (isAbsolute(item.path) || !withinRoot(assetPath) || !existsSync(assetPath) || !withinRoot(await realpath(assetPath))) {
       fail(`${relative(root, filePath)} references a missing asset: ${item.path}`);
       continue;
     }
@@ -138,13 +138,13 @@ async function main() {
     if (extension === '.json') {
       try {
         const parsed = JSON.parse(await readFile(file, 'utf8'));
-        if (file.endsWith('.provenance.json') && parsed.asset) {
+        if (file.endsWith('.provenance.json')) {
           const asset = parsed.asset;
-          if (typeof asset.path !== 'string' || isAbsolute(asset.path)) {
+          if (!asset || typeof asset.path !== 'string' || isAbsolute(asset.path) || /^(?:[a-z]:|\\)/i.test(asset.path)) {
             fail(`${relative(root, file)} requires a portable asset path`);
           } else {
             const image = resolve(dirname(file), asset.path);
-            if (!withinRoot(image) || !existsSync(image)) {
+            if (!withinRoot(image) || !existsSync(image) || !withinRoot(await realpath(image))) {
               fail(`${relative(root, file)} has a missing image`);
             } else {
               const bytes = await readFile(image);
@@ -159,9 +159,16 @@ async function main() {
       }
     }
     if (extension === '.md') checkMarkdownLinks(file, await readFile(file, 'utf8'));
-    if (textExtensions.has(extension) && file !== fileURLToPath(import.meta.url)) {
+    if (textExtensions.has(extension)) {
       const source = await readFile(file, 'utf8');
-      if (/(?:\/Users\/|\/private\/|\/var\/folders\/)/.test(source)) {
+      const content = source.replace(/;base64,[a-z0-9+/=]+/gi, '');
+      if (/(?:一键三[连]|波[次]|orca_session[_]id:|task_[0-9a-f]{12}\b)/i.test(content)) {
+        fail(relative(root, file) + ' contains internal coordination language');
+      }
+      if (/(?:五[星]|五[分]制|[5５]\s*(?:星|分制)|[\u2605\u2606\u2b50]|(?:five|5)[- ]stars?|\b[0-5](?:\.\d+)?\s*[／/]\s*5\b)/i.test(
+        content.replace(/aspect-ratio\s*:\s*\d+\s*\/\s*\d+/gi, '')
+      )) fail(relative(root, file) + ' contains a legacy rating');
+      if (/(?:\/Users\/|\/private\/|\/var\/folders\/|(?:^|[\s"'(])\/home\/[\w.-]+\/|[a-z]:[\\/]+Users[\\/])/im.test(content)) {
         fail(`${relative(root, file)} contains a private machine-local path`);
       }
     }

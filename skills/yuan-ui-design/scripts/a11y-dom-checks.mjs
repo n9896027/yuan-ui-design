@@ -28,7 +28,7 @@ function parseArgs(argv) {
       positional.push(arg);
     } else if (['--width', '--height', '--out'].includes(arg)) {
       const next = argv[i + 1];
-      if (next === undefined) fail(`${usage()}\nMissing value for ${arg}`);
+      if (!next || next.startsWith('--')) fail(`${usage()}\nMissing value for ${arg}`);
       options[arg.slice(2)] = next;
       i += 1;
     } else {
@@ -93,7 +93,8 @@ async function runChecks(targetUrl, width, height) {
     browser = await chromium.launch({ headless: true });
     context = await browser.newContext({ viewport: { width, height } });
     const page = await context.newPage();
-    await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+    const response = await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+    if (response && !response.ok()) fail('Navigation failed: HTTP ' + response.status());
     await page.waitForTimeout(150);
 
     const results = await page.evaluate((vp) => {
@@ -242,7 +243,7 @@ async function main() {
   if (options.out) {
     const outPath = path.resolve(options.out);
     await mkdir(path.dirname(outPath), { recursive: true });
-    await writeFile(outPath, json, 'utf8');
+    await writeFile(outPath, json, { encoding: 'utf8', flag: 'wx' });
   }
   process.stdout.write(json);
 }

@@ -13,7 +13,7 @@ import datetime as dt
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import sys
@@ -223,8 +223,11 @@ def main(argv: list[str]) -> int:
         fail("--manifest must not point to the same path as --dest")
     require_absent(args.dest)
     require_absent(manifest)
-    if args.command == "import-local" and Path(args.source_reference).is_absolute():
-        fail("--source-reference must be a portable non-absolute reference, not a filesystem path")
+    if args.command == "import-local":
+        ref = unquote(args.source_reference).strip()
+        if (not ref or PureWindowsPath(ref).anchor or ref.lower().startswith(("file:", "~/"))
+                or ".." in PureWindowsPath(ref).parts):
+            fail("--source-reference must be a portable non-absolute reference, not a filesystem path")
     if args.command == "import-local":
         if not args.source.is_file() or args.source.is_symlink():
             fail(f"Local source must be a regular non-symlink file: {args.source}")

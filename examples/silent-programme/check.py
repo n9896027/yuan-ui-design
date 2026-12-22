@@ -44,6 +44,10 @@ def check():
             raise ValueError(f"Composition contract drifted: {film['id']}")
     expected = {"social-cover.png", "social.mp4", "social.gif"}
     expected.update("social-" + film["id"] + ".png" for film in data["films"])
+    if manifest["social_pages"] != ["social-" + scene["id"] for scene in json.loads((OUT / "timeline.json").read_text())["scenes"]]:
+        raise ValueError("Timeline and manifest pages differ")
+    if sorted(manifest["social_pages"]) != sorted(["social-cover"] + ["social-" + item for item in ids]):
+        raise ValueError("Missing or duplicate social pages")
     for name in expected:
         actual = sha256((OUT / name).read_bytes()).hexdigest()
         if manifest["hashes"].get(name) != actual:

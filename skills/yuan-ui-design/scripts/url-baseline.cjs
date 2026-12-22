@@ -21,7 +21,11 @@ function parseArgs(argv) {
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index];
     if (!value.startsWith('--')) positional.push(value);
-    else if (['--out', '--width', '--height'].includes(value)) options[value.slice(2)] = argv[++index];
+    else if (['--out', '--width', '--height'].includes(value)) {
+      const next = argv[++index];
+      if (!next || next.startsWith('--')) fail('Missing value for ' + value);
+      options[value.slice(2)] = next;
+    }
     else fail(`${usage()}\nUnknown option: ${value}`);
   }
   if (positional.length !== 1 || !options.out) fail(usage());
@@ -145,7 +149,7 @@ async function capture(target, options) {
     try {
       await context.addInitScript(recordCanvasUse);
       const page = await context.newPage();
-      await page.route('**/*', route => ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
+      await context.route('**/*', route => ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
       page.on('response', response => {
         const type = response.request().resourceType();
         if (!['stylesheet', 'image', 'font'].includes(type)) return;
@@ -206,9 +210,9 @@ async function capture(target, options) {
         const copyElements = [copy, ...copy.querySelectorAll('*')];
         const originals = new Map(copyElements.map((node, index) => [node, originalElements[index]]));
         copy.querySelectorAll('script,base,iframe,object,embed,meta[http-equiv="refresh" i],meta[http-equiv="Content-Security-Policy" i]').forEach(node => { stripped.push(node.tagName.toLowerCase()); node.remove(); });
-        copy.querySelectorAll('*').forEach(node => {
+        [copy, ...copy.querySelectorAll('*')].forEach(node => {
           const original = originals.get(node);
-          for (const attribute of [...node.attributes]) if (/^on/i.test(attribute.name) || ['integrity', 'crossorigin', 'ping'].includes(attribute.name)) node.removeAttribute(attribute.name);
+          for (const attribute of [...node.attributes]) if (/^on/i.test(attribute.name) || ['integrity', 'crossorigin', 'ping', 'formaction', 'xlink:href'].includes(attribute.name)) node.removeAttribute(attribute.name);
           if (node.hasAttribute('src') || (node.tagName === 'IMG' && original.currentSrc)) {
             const url = original.currentSrc || original.src;
             if (rewrite[url]) node.setAttribute('src', rewrite[url]);
@@ -224,10 +228,11 @@ async function capture(target, options) {
           if (node.hasAttribute('style')) node.setAttribute('style', inlineCss[node.getAttribute('style')]);
           if (node.tagName === 'STYLE') node.textContent = inlineCss[node.textContent];
           if (node.hasAttribute('href')) {
-            const url = original.href;
+            const url = new URL(node.getAttribute('href'), document.baseURI).href;
             if (rewrite[url]) node.setAttribute('href', rewrite[url]);
             else if (node.matches('a,area') && !node.getAttribute('href').startsWith('#')) node.setAttribute('href', '#baseline-link');
-            else if (node.matches('link') && /^(?:https?:|file:)/i.test(url)) { node.remove(); stripped.push('unresolved-link'); }
+            else if (node.matches('link')) { node.remove(); stripped.push('unresolved-link'); }
+            else if (!node.getAttribute('href').startsWith('#')) { node.removeAttribute('href'); stripped.push('unresolved-href'); }
           }
           if (node.matches('form')) { node.setAttribute('action', '#baseline-link'); node.setAttribute('method', 'get'); }
         });
