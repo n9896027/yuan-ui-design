@@ -46,7 +46,10 @@ body { margin: 0; font: 16px/1.6 system-ui, sans-serif; overflow-wrap: anywhere;
 main { max-width: 1560px; margin: auto; padding: clamp(16px, 3vw, 48px); }
 header, .row, .switch { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
 .switch { min-height: 48px; cursor: pointer; gap: 8px; }
-input { width: 22px; height: 22px; margin: 0; accent-color: var(--jade); }
+input { width: 48px; height: 48px; margin: 0; appearance: none; display: grid; place-items: center; cursor: pointer; }
+input::before { content: ""; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 4px; }
+input:checked::before { content: "✓"; text-align: center; line-height: 18px; background: var(--jade); color: var(--card); }
+@media (forced-colors: active) { input { appearance: auto; } input::before { content: none; } }
 input:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 h1, h2, p, dl, dd, ol { margin: 0; }
 h1 { font: 600 clamp(28px, 4vw, 56px)/1.25 ui-serif, serif; }

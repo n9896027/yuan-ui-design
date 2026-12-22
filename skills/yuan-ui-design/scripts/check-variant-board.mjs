@@ -20,6 +20,7 @@ function inspect({ dark, width }) {
   const visible = el => el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
     && el.offsetWidth > 0 && el.offsetHeight > 0;
   const check = (ok, message) => { if (!ok) throw new Error(message); };
+  check(document.querySelector('meta[name="viewport"]')?.content.includes('width=device-width'), 'device viewport required');
   const cards = all('[data-variant]');
   check(cards.length >= 3 && cards.length <= 4, 'need 3–4 variants');
   check(new Set(cards.map(el => el.dataset.variant.trim())).size === cards.length
@@ -37,7 +38,7 @@ function inspect({ dark, width }) {
   });
   check(document.documentElement.scrollWidth <= width && boxes.every(b => b.left >= 0 && b.right <= width)
     && cards.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight), 'overflow');
-  if (width === 375) check(boxes.every((box, i) => !i || box.top >= boxes[i - 1].bottom), '375px single column');
+  if (width === 375) check(boxes.every((box, i) => !i || (box.top >= boxes[i - 1].bottom && box.left === boxes[0].left)), '375px single column');
   else check(boxes.every((box, i) => !i || (box.top === boxes[0].top && box.left >= boxes[i - 1].right)), 'desktop comparison row');
   check(getComputedStyle(document.body).backgroundColor === (dark ? 'rgb(18, 17, 16)' : 'rgb(244, 241, 234)'), 'paper background');
   const root = getComputedStyle(document.documentElement);
@@ -103,6 +104,7 @@ async function validate(page, input) {
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 812 });
     for (const dark of [false, true]) {
+      await page.emulateMedia({ colorScheme: dark ? 'dark' : 'light' });
       await toggle.setChecked(dark, { timeout: 1500 });
       count = await page.evaluate(inspect, { width, dark });
     }
@@ -135,11 +137,15 @@ try {
         [add('main{height:100vh}'), /viewport/],
         [add('article{min-width:510px}'), /overflow/],
         [add('body{--unused:#ede9fe}'), /purple/],
+        [add('h1{color:rgb(128, 0, 128)}'), /purple/],
+        [add('h1{background:linear-gradient(white,#90f)}'), /purple/],
+        [html.replace('width=device-width', 'width=1000'), /device viewport/],
         [add('h1{color:rebeccapurple}'), /purple/],
         [add('b{color:hsl(275 80% 50%)}'), /purple/],
         [add(':root:has(#dark:checked) svg{filter:invert(1)}'), /filter/],
         [add(':root:has(#dark:checked) .vector-paper{background:transparent}'), /liner/],
         [html.replace('class="vector-paper"', ''), /liner/],
+        [add('@media (prefers-color-scheme:dark){figure{filter:invert(1)}}'), /filter/],
       ];
       for (const [bad, reason] of rejected) await assert.rejects(validate(page, bad), reason);
       console.log('PASS board controls: 3 variants, CSS parity and ' + rejected.length + ' rejected mutations');
