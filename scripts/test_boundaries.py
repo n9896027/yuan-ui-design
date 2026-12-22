@@ -1,10 +1,58 @@
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import shutil
 import subprocess
 import tempfile
 import unittest
 
 TOOLS = Path(__file__).resolve().parents[1] / "skills/yuan-ui-design/scripts"
+
+
+class RepositoryPathTests(unittest.TestCase):
+    def setUp(self):
+        # Run the actual repository checker against a disposable, valid package.
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        self.checker = root / "scripts/check-repository.mjs"
+        self.checker.parent.mkdir()
+        shutil.copyfile(Path(__file__).with_name(self.checker.name), self.checker)
+        skill = root / "skills/yuan-ui-design"
+        assets = "assets/visual-cases"
+        shutil.copytree(TOOLS.parent / assets, skill / assets)
+        header, delimiter, _ = (TOOLS.parent / "SKILL.md").read_text().partition("\n---\n")
+        (skill / "SKILL.md").write_text(header + delimiter)
+        self.sample = root / "sample.txt"
+        self.users = Path("/") / "Users"
+
+    def check(self, content):
+        self.sample.write_text(content)
+        return subprocess.run(["node", self.checker], text=True, capture_output=True)
+
+    def test_public_placeholder(self):
+        example = self.users / "example"
+        result = self.check(f'{example}\n"{example}/project/file.txt"')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("PASS repository integrity", result.stdout)
+
+    def test_private_paths(self):
+        account = Path.home().name
+        private = self.users / (account if account.lower() != "example" else "example-local")
+        for label, content in {
+            "user": str(private / "project"),
+            "escaped": str(private / "project").replace("/", "\\/"),
+            "mixed": f"{self.users}/example/docs and {private}/project",
+            "suffix": f"{self.users}/example.dev/docs",
+            "space": f"{self.users}/example team/docs",
+            "linux": str(Path("/") / "home" / "local-account" / "project"),
+            "windows": str(PureWindowsPath("C:/", "Users", "local-account", "project")),
+            "private": str(Path("/") / "private" / "tmp"),
+            "temporary": str(Path("/") / "var" / "folders" / "ab"),
+        }.items():
+            with self.subTest(label=label):
+                result = self.check(content)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("sample.txt contains a private machine-local path", result.stderr)
 
 
 class BoundaryTests(unittest.TestCase):

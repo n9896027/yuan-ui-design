@@ -20,6 +20,14 @@ function withinRoot(path) {
   return rel === '' || (!isAbsolute(rel) && !rel.startsWith(`..${sep}`) && rel !== '..');
 }
 
+function containsPrivatePath(content) {
+  // Also scan JSON-escaped separators. Only the complete example account is portable.
+  const normalized = content.replaceAll('\\/', '/');
+  const macHome = /[/]Users[/](?!example(?:[/]|["'\x60]|$))/im;
+  const otherLocalPaths = /[/]private[/]|[/]var[/]folders[/]|(?:^|[\s"'(])[/]home[/][\w.-]+[/]|[a-z]:[\\/]+Users[\\/]/im;
+  return macHome.test(normalized) || otherLocalPaths.test(normalized);
+}
+
 async function filesUnder(directory) {
   const files = [];
   async function walk(current) {
@@ -168,7 +176,7 @@ async function main() {
       if (/(?:五[星]|五[分]制|[5５]\s*(?:星|分制)|[\u2605\u2606\u2b50]|(?:five|5)[- ]stars?|\b[0-5](?:\.\d+)?\s*[／/]\s*5\b)/i.test(
         content.replace(/aspect-ratio\s*:\s*\d+\s*\/\s*\d+/gi, '')
       )) fail(relative(root, file) + ' contains a legacy rating');
-      if (/(?:\/Users\/|\/private\/|\/var\/folders\/|(?:^|[\s"'(])\/home\/[\w.-]+\/|[a-z]:[\\/]+Users[\\/])/im.test(content)) {
+      if (containsPrivatePath(content)) {
         fail(`${relative(root, file)} contains a private machine-local path`);
       }
     }
