@@ -32,7 +32,7 @@ The [SwiftUI inspection app](examples/native-inspection/README.md) builds for th
 
 The [scroll composition benchmark](benchmarks/motion-composition/index.html) exercises three semantic checkpoints, a keyboard-reachable CTA and a reduced-motion path. Read the [motion and shader contract](skills/yuan-ui-design/references/motion-composition.md) and the [footer, CTA and style-reference contract](skills/yuan-ui-design/references/footer-cta-style.md) before adapting gallery patterns. The [source manifest](skills/yuan-ui-design/references/source-manifest.md) records volatile counts and license boundaries.
 
-The [framework-free component example](examples/yuan-ui-components/index.html) includes scroll steps, CTA states, a shader surface with a static fallback and footer links. The [2.7 case set](benchmarks/yuan-2.7-cases/README.md) covers an evidence-first research page and a product 3D configurator at desktop and mobile sizes. Read the [component contract](skills/yuan-ui-design/references/component-library.md) before copying the runtime files.
+The [framework-free component example](examples/yuan-ui-components/index.html) includes scroll steps, CTA states, a shader surface with a static fallback and footer links. The [2.7 case set](benchmarks/yuan-2.7-cases/README.md) covers an evidence-first research page and the static fallback for a product configurator at desktop and mobile sizes. Read the [component contract](skills/yuan-ui-design/references/component-library.md) before copying the runtime files.
 
 ## Image composition in practice
 

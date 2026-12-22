@@ -22,10 +22,10 @@ async function check(context, name, expectedWidth) {
   assert.equal(await page.locator('yuan-shader-surface').count(), 1, name + ' shader component');
   assert.equal(await page.evaluate(() => Object.keys(window.YuanUI || {}).length), 4, name + ' public constructors');
   await page.locator('#读数').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(100);
+  await page.locator('[data-yuan-step-link="读数"][aria-current="step"]').waitFor();
   assert.equal(await page.locator('[data-yuan-step-link="读数"][aria-current="step"]').count(), 1, name + ' active step');
   await page.locator('yuan-cta button').click();
-  await page.waitForTimeout(160);
+  await page.locator('yuan-cta[data-state="success"]').waitFor();
   assert.match(await page.locator('[data-yuan-cta-status]').innerText(), /已加入复核队列/);
   assert.deepEqual(errors, []);
   assert.deepEqual(requests.filter(request => /^https?:/i.test(request)), [], name + ' external request');
@@ -41,8 +41,22 @@ async function main() {
       const page = await check(desktop, 'desktop', 1280);
       const shader = page.locator('yuan-shader-surface');
       assert.ok(['webgl', 'fallback'].includes(await shader.getAttribute('data-state')), 'shader state missing');
+      await shader.scrollIntoViewIfNeeded();
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.locator('yuan-shader-surface[data-state="fallback"][data-paused="true"]').waitFor();
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
       await shader.evaluate(element => { element.setAttribute('data-force-fallback', ''); element.start(); });
+      await shader.evaluate(element => { element.sync(); document.dispatchEvent(new Event('visibilitychange')); });
       assert.equal(await shader.getAttribute('data-state'), 'fallback', 'forced shader fallback');
+      assert.equal(await shader.getAttribute('data-paused'), 'true');
+      const cta = page.locator('yuan-cta');
+      await cta.evaluate(element => {
+        element.addEventListener('yuan-cta-request', () => element.setState('error', '保存失败'), { once: true });
+        element.querySelector('button').click();
+      });
+      await page.waitForTimeout(200); // The demo timer must never overwrite a failure receipt.
+      assert.equal(await cta.getAttribute('data-state'), 'error');
+      assert.equal(await cta.locator('[data-yuan-cta-status]').innerText(), '保存失败');
     } finally {
       await desktop.close();
     }
