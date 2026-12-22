@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 /* Build a compact, offline A/B/C comparison from one reproducible capture. */
-import { readFile, writeFile } from 'node:fs/promises';
+import { lstatSync } from 'node:fs';
+import { readFile, writeFile, lstat } from 'node:fs/promises';
 import { resolve, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +26,11 @@ const surfaces = [
 
 async function encodedImage(variant, surface) {
   const name = `${variant.id}-${surface.id}.jpg`;
-  const image = await readFile(resolve(directory, name));
+  const file = resolve(directory, name);
+  if (!(await lstat(file)).isFile()) throw new Error('Expected regular JPEG: ' + name);
+  const image = await readFile(file);
+  if (image.length < 4 || image.readUInt16BE() !== 0xffd8 || image.readUInt16BE(image.length - 2) !== 0xffd9)
+    throw new Error('Incomplete JPEG: ' + name);
   return `data:image/jpeg;base64,${image.toString('base64')}`;
 }
 
@@ -46,5 +51,7 @@ const document = `<!doctype html>
 nav{display:flex;gap:20px;padding:8px 0 16px}nav a{font-size:14px}section{scroll-margin-top:16px}
 </style></head><body><main><h1>读一张肖像</h1><p>同一张照片、同一份简报。A 与 B 保留首稿，C 是 Yuan 按具体反馈完成的修订。点击截图可放大，链接打开实际页面。</p><nav aria-label="查看画幅"><a href="#desktop">桌面</a><a href="#mobile">手机首屏</a><a href="#poster">海报</a></nav>${rows.join('')}</main><dialog aria-labelledby="preview-title"><div class="dialog-head"><strong id="preview-title"></strong><button type="button">关闭</button></div><img alt=""></dialog><script>const dialog=document.querySelector('dialog'),title=dialog.querySelector('strong'),image=dialog.querySelector('img');document.querySelectorAll('.shot').forEach(button=>button.addEventListener('click',()=>{title.textContent=button.dataset.label;image.src=button.querySelector('img').src;image.alt=button.querySelector('img').alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})</script></body></html>`;
 
+if (rows.length !== 3 || variants.length !== 3) throw new Error('Expected nine captures');
+if (lstatSync(output, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error('Refusing linked output');
 await writeFile(output, document);
 console.log(`PASS built ${basename(output)} from ${directory}`);

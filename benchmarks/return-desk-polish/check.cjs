@@ -51,6 +51,7 @@ async function main() {
     for (const variant of ['original','huashu','yuan']) {
       result.trials[variant] = await inspect(browser, variant, out);
     }
+    assert.equal(Object.keys(result.trials).length, 3);
     await writeFile(path.join(out, 'check.json'), JSON.stringify(result, null, 2) + '\n');
     console.log('PASS layout, keyboard check-in, undo and reload for three versions');
   } finally {
