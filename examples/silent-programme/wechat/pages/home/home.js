@@ -2,7 +2,10 @@ const programme = require('../../data/programme');
 const favorites = require('../../utils/favorites');
 
 Page({
-  data: { programme, films: [], status: '' },
+  data: {
+    programme, films: [], status: '',
+    eventVenue: programme.films.some(film => film.venue) ? '影厅见各场次' : programme.venue,
+  },
   onShow() {
     let saved = [];
     let status = '';

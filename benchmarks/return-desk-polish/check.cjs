@@ -18,6 +18,12 @@ async function inspect(browser, variant, output) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await page.screenshot({ path: path.join(output, variant + '-' + size + '.png') });
     }
+    if (variant === 'huashu') {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      for (const selector of ['.item', 'button']) {
+        assert.equal(await page.locator(selector).first().evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+      }
+    }
     const button = page.locator('[data-id="D-17"]');
     await button.focus();
     await page.keyboard.press('Enter');

@@ -89,13 +89,16 @@
         <nav class="record-nav" aria-label="选择观测时刻">
           <h2>观测时刻</h2>
           <ul class="record-list" id="recordList"></ul>
+          <template id="recordTemplate">
+            <li><button class="record-tab" type="button"><span><span class="record-time"></span><span class="record-note"></span></span><i class="mark" aria-hidden="true"></i></button></li>
+          </template>
         </nav>
         <section class="review" aria-labelledby="reviewTitle">
           <div class="review-top"><h2 id="reviewTitle">—</h2><span class="unit">UNIT: CM</span></div>
           <div class="comparison">
-            <div class="reading" id="handCard"><p class="source">手写记录</p><p class="value" id="handValue">—</p></div>
+            <div class="reading" id="handCard"><p class="source">手写记录</p><p class="value" id="handValue">—<small> cm</small></p></div>
             <div class="versus">对照</div>
-            <div class="reading" id="entryCard"><p class="source">录入值</p><p class="value" id="entryValue">—</p></div>
+            <div class="reading" id="entryCard"><p class="source">录入值</p><p class="value" id="entryValue">—<small> cm</small></p></div>
           </div>
           <div class="difference"><span>两份读数相差</span><strong id="difference">—</strong></div>
           <div class="actions" aria-label="本对读数的判断">
@@ -126,17 +129,24 @@
       function save() { try { localStorage.setItem(key, JSON.stringify(decisions)); } catch (_) { $('status').textContent = '本次判断已显示，但浏览器未允许本地保存。'; } }
       function decisionText(value) { return value === 'match' ? '已标为一致' : value === 'check' ? '已标为需回查' : '尚未判断'; }
       function renderNav() {
-        $('recordList').innerHTML = data.map((row, i) => {
-          const state = decisions[i]; const note = state === 'match' ? '一致' : state === 'check' ? '需回查' : '待判断';
-          return `<li><button class="record-tab" type="button" data-index="${i}" aria-selected="${i === selected}"><span><span class="record-time">${row.time}</span><span class="record-note">${note}</span></span><i class="mark ${state || ''}" aria-hidden="true"></i></button></li>`;
-        }).join('');
-        document.querySelectorAll('.record-tab').forEach(button => button.addEventListener('click', () => { selected = Number(button.dataset.index); render(); }));
+        $('recordList').replaceChildren(...data.map((row, i) => {
+          const state = decisions[i];
+          const item = $('recordTemplate').content.firstElementChild.cloneNode(true);
+          const button = item.querySelector('button');
+          button.dataset.index = i;
+          button.setAttribute('aria-selected', String(i === selected));
+          button.addEventListener('click', () => { selected = i; render(); });
+          item.querySelector('.record-time').textContent = row.time;
+          item.querySelector('.record-note').textContent = state === 'match' ? '一致' : state === 'check' ? '需回查' : '待判断';
+          if (state === 'match' || state === 'check') item.querySelector('.mark').classList.add(state);
+          return item;
+        }));
       }
       function render() {
         const row = data[selected], diff = Math.abs(row.hand - row.entry), state = decisions[selected];
         $('reviewTitle').textContent = row.time + ' 的读数';
-        $('handValue').innerHTML = `${row.hand}<small> cm</small>`;
-        $('entryValue').innerHTML = `${row.entry}<small> cm</small>`;
+        $('handValue').firstChild.nodeValue = row.hand;
+        $('entryValue').firstChild.nodeValue = row.entry;
         $('handCard').style.setProperty('--height', clamp(row.hand));
         $('entryCard').style.setProperty('--height', clamp(row.entry));
         $('difference').textContent = diff + ' cm';

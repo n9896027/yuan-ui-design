@@ -15,4 +15,6 @@
 
 在仓库根目录安装锁定依赖和 Playwright Chromium 后，运行 `node benchmarks/return-desk-polish/check.cjs output/playwright/return-desk` 可重拍两种画幅并验证状态。
 
+提交 `311ad341fda3` 保留了评审时的页面源码。当前 Huashu 示例在系统要求减弱动效时关闭过渡和按下位移，既有评审记录保留。
+
 复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

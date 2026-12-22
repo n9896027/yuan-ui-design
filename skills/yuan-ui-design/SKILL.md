@@ -24,6 +24,8 @@ Yuan-UI-design 学习可公开复用的产品设计方法，视觉方向来自�
 
 ## 按需读取
 
+首次安装、确认宿主范围或缺少可选依赖时，读[候选包能力矩阵 · Candidate capabilities](references/candidate.md)。For offline setup, tested surfaces and fallback instructions, open the matrix.
+
 不要一次加载所有参考。遇到相应任务时完整读取：
 
 - 目标宿主影响导航、输入、系统能力、生命周期或验收时，读 [references/platform-surfaces.md](references/platform-surfaces.md)。同为网页，阅读型网站与长时间编辑的 Web App 可有不同结构。普通文案或配色修正可直接沿用当前平台。

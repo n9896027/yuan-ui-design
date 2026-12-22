@@ -6,7 +6,22 @@
 
 [月球剧照裁切前后](moon-comparison.jpg)展示同一张竖版内页，左侧是旧稿，右侧是按原片画幅重新导出的成品。
 
-## 修改一个场次
+## 只改排片，无需安装 Python 依赖
+
+复制 [programme.json](programme.json)，修改一部影片的 `time`、`end` 和 `venue`。单片未指定影厅时沿用顶层 `venue`。以下命令从仓库根目录读取副本，输出目录需尚不存在。
+
+```sh
+python3 -I -S examples/silent-programme/edition.py --data revised.json --out revised-edition
+python3 -I -S examples/silent-programme/edition.py --data revised.json --out revised-edition --check
+python3 -S examples/silent-programme/test_edition.py
+node examples/silent-programme/check-edition.cjs
+```
+
+打开 `programme.html`、紧凑版 `mobile.html`、`programme.pptx` 和三张自包含的 `social-*.svg`。小程序数据 `wechat/data/programme.js` 可放入同版微信工程副本。校验模式只读，逐字节比较这七个文件，漏项、多余文件、旧场次或保护框越界都会返回非零。
+
+该命令复用本目录三部影片的顺序、已核对的剧照和现有 PPTX 模板，只更新排片。竖框为 4∶5，图像居中放大到框宽的 104%，上下保留衬底。编译器按原图比例投影保护区，裁掉保护区内任一点都拒绝出稿。最后一条命令需要本机 Playwright 和 Chromium，在 375×812 和 1440×900 明暗态复核真实视口。它还检查原版页面，原版保持整图展示。
+
+## 重建完整媒体包
 
 按[出稿工具的环境说明](../../skills/yuan-ui-design/references/media-delivery.md)安装依赖，在仓库根目录修改 `examples/silent-programme/programme.json` 的场次。用独立的输出目录保存改稿，便于与原稿并排审阅。
 

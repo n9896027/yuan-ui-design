@@ -12,4 +12,6 @@ C 从 B 修订。选中 07:25 时，390 × 844 首屏同时看到 56 cm、65 cm�
 
 在仓库根目录安装锁定依赖与 Playwright Chromium 后，运行 `node benchmarks/tide-reading/check.cjs output/playwright/tide-reading`，可重跑三版并拍摄桌面及手机版面。
 
+提交 `311ad341fda3` 保留了原始页面源码。当前三个页面改用 DOM 节点和文本值填入读数，判断、存储与错误提示沿用各自版本。此调整不改变已有评审记录。
+
 复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

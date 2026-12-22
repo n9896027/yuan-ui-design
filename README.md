@@ -31,6 +31,8 @@ $yuan-ui-design 检查工单编辑页。手机上要能看清设备全名、编�
 
 ## 试用 2.7 开发版
 
+[候选包能力矩阵与缺依赖指引](skills/yuan-ui-design/references/candidate.md) · 在完整开发包根目录运行 `python3 skills/yuan-ui-design/scripts/check_candidate.py`，模拟四宿主干净安装并实跑照片与字幕样例。
+
 克隆或下载整个开发版本后，可在本机打开下面的页面。保留 HTML 旁的资源目录。OpenClaw 已在隔离工作区通过离线发现读取技能名称和说明，完整设计任务尚待跨宿主复验。
 
 | 想验证的能力 | 可以操作的样例 |

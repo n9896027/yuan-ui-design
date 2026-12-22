@@ -102,13 +102,16 @@
         <nav class="record-nav" aria-label="选择观测时刻">
           <h2>观测时刻</h2>
           <ul class="record-list" id="recordList"></ul>
+          <template id="recordTemplate">
+            <li><button class="record-tab" type="button"><span><span class="record-time"></span><span class="record-note"></span></span><i class="mark" aria-hidden="true"></i></button></li>
+          </template>
         </nav>
         <section class="review" aria-labelledby="reviewTitle">
           <div class="review-top"><h2 id="reviewTitle">—</h2></div>
           <div class="comparison">
-            <div class="reading" id="handCard"><p class="source">手写记录</p><p class="value" id="handValue">—</p></div>
+            <div class="reading" id="handCard"><p class="source">手写记录</p><p class="value" id="handValue">—<small> cm</small></p></div>
             <div class="versus">对照</div>
-            <div class="reading" id="entryCard"><p class="source">录入值</p><p class="value" id="entryValue">—</p></div>
+            <div class="reading" id="entryCard"><p class="source">录入值</p><p class="value" id="entryValue">—<small> cm</small></p></div>
           </div>
           <div class="difference"><span>两份读数相差</span><strong id="difference">—</strong></div>
           <div class="actions" aria-label="本对读数的判断">
@@ -151,9 +154,12 @@
         render();
       }
       function decisionText(value) { return value === 'match' ? '已标为一致' : value === 'check' ? '已标为需回查' : '尚未判断'; }
-      $('recordList').innerHTML = data.map((row, index) =>
-        `<li><button class="record-tab" type="button" data-index="${index}"><span><span class="record-time">${row.time}</span><span class="record-note"></span></span><i class="mark" aria-hidden="true"></i></button></li>`
-      ).join('');
+      for (const [index, row] of data.entries()) {
+        const item = $('recordTemplate').content.firstElementChild.cloneNode(true);
+        item.querySelector('button').dataset.index = index;
+        item.querySelector('.record-time').textContent = row.time;
+        $('recordList').append(item);
+      }
       const tabs = [...$('recordList').querySelectorAll('button')];
       for (const [index, tab] of tabs.entries()) {
         tab.addEventListener('click', () => { selected = index; render(); });
@@ -161,8 +167,8 @@
       function render() {
         const row = data[selected], diff = Math.abs(row.hand - row.entry), state = decisions[selected];
         $('reviewTitle').textContent = row.time + ' 的读数';
-        $('handValue').innerHTML = `${row.hand}<small> cm</small>`;
-        $('entryValue').innerHTML = `${row.entry}<small> cm</small>`;
+        $('handValue').firstChild.nodeValue = row.hand;
+        $('entryValue').firstChild.nodeValue = row.entry;
         $('handCard').style.setProperty('--height', row.hand);
         $('entryCard').style.setProperty('--height', row.entry);
         $('difference').textContent = diff + ' cm';

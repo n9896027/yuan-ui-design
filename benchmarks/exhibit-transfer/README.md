@@ -11,4 +11,6 @@
 
 在仓库根目录运行 `npm ci`、`npx --no-install playwright install chromium` 和 `npm run test:transfer`。脚本用四个独立离线上下文重组冻结的原稿和补丁，逐一核对失败项。这里的 8 项包括一项页面无异常检查。
 
+历史对照的源码可在提交 `311ad341fda3` 查看。当前原始页面仅为非个人字段关闭自动填充，保留替换式写入和四组失败项契约。
+
 复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

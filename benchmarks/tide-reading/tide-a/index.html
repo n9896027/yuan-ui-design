@@ -102,6 +102,9 @@
     </section>
     <section class="workflow" aria-label="读数复核区">
       <nav class="steps" aria-label="选择读数时刻" id="steps"></nav>
+      <template id="stepTemplate">
+        <button type="button" class="step"><span class="step-number"></span><time></time><span class="mark" aria-hidden="true"></span></button>
+      </template>
       <section class="comparison" aria-labelledby="comparisonTitle">
         <div class="comparison-head"><div><p class="label">当前比对</p><h2 id="comparisonTitle">07:10 的读数</h2></div><span class="counter" id="position">01 / 03</span></div>
         <div class="measurements">
@@ -148,8 +151,17 @@
         verdict.className = `verdict${judgment ? ' ' + judgment : ''}`;
         verdict.innerHTML = judgment === 'agree' ? '<strong>已记录为一致。</strong> 这对读数已完成复核。' : judgment === 'review' ? '<strong>已标记为需回查。</strong> 请回看原始手写记录或现场资料。' : '<strong>尚未判断。</strong> 比对两处数字后，记录本对读数的复核结果。';
         $('agreeBtn').classList.toggle('active', judgment === 'agree'); $('reviewBtn').classList.toggle('active', judgment === 'review'); $('undoBtn').disabled = !judgment;
-        steps.innerHTML = readings.map((r, i) => `<button type="button" class="step" data-index="${i}" aria-current="${i === selected}" aria-label="${r.time}，${labelFor(judgments[i])}"><span class="step-number">${String(i + 1).padStart(2, '0')}</span><time>${r.time}</time><span class="mark ${judgments[i] || ''}" aria-hidden="true"></span></button>`).join('');
-        steps.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { selected = Number(button.dataset.index); render(); $('comparisonTitle').focus?.(); }));
+        steps.replaceChildren(...readings.map((r, i) => {
+          const button = $('stepTemplate').content.firstElementChild.cloneNode(true);
+          button.dataset.index = i;
+          button.setAttribute('aria-current', String(i === selected));
+          button.setAttribute('aria-label', r.time + '，' + labelFor(judgments[i]));
+          button.querySelector('.step-number').textContent = String(i + 1).padStart(2, '0');
+          button.querySelector('time').textContent = r.time;
+          if (judgments[i]) button.querySelector('.mark').classList.add(judgments[i]);
+          button.addEventListener('click', () => { selected = i; render(); $('comparisonTitle').focus?.(); });
+          return button;
+        }));
       }
       function setJudgment(next) { judgments[selected] = next; save(); render(); announcer.textContent = `${readings[selected].time} 已${next ? '标为' + labelFor(next) : '撤销判断'}。`; }
       $('agreeBtn').addEventListener('click', () => setJudgment('agree'));

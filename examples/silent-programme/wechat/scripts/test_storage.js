@@ -53,4 +53,17 @@ const missing = openPage('../pages/film/film');
 missing.onLoad({ id: 'missing' });
 missing.openProgramme();
 assert.equal(navigation, '/pages/home/home');
-console.log('PASS mocked WeChat navigation, resume, local storage, failures and share data');
+const data = require('../data/programme');
+assert.equal(details.data.film.venue, data.films[1].venue || data.venue);
+const revised = { ...data.films[1], time: '14:32', end: '15:07', venue: '东厅' };
+data.films[1] = revised;
+const revisedHome = openPage('../pages/home/home');
+revisedHome.onShow();
+assert.equal(revisedHome.data.eventVenue, '影厅见各场次');
+const revisedDetails = openPage('../pages/film/film');
+revisedDetails.onLoad({ id });
+for (const key of ['time', 'end', 'venue']) {
+  assert.equal(revisedHome.data.films[1][key], revised[key]);
+  assert.equal(revisedDetails.data.film[key], revised[key]);
+}
+console.log('PASS mocked WeChat navigation, schedule, resume, local storage, failures and share data');

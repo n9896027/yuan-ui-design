@@ -26,6 +26,8 @@ For a manual install, copy the `skills/yuan-ui-design` directory from the [2.4.0
 
 ## Try the 2.7 development examples
 
+See the [candidate matrix and optional tools](skills/yuan-ui-design/references/candidate.md). Run `python3 skills/yuan-ui-design/scripts/check_candidate.py` from the checkout to simulate four clean installations and exercise both photo and subtitle fixtures.
+
 Download the checkout and keep each HTML file with its assets. Locate three adjacent connectors in the [device photo](examples/device-inspection/index.html), then rotate the [3D schematic](examples/port-configurator/index.html), resolve a conflicting accessory choice, save and reopen. The [subtitle exercise](skills/yuan-ui-design/evals/subtitle-persistence/README.md) includes the original data loss and a working editor. One film programme supplies an [offline event page](examples/silent-programme/output/programme.html), an [editable PowerPoint deck](examples/silent-programme/output/programme.pptx) and a [WeChat mini-program project](examples/silent-programme/wechat/README.md).
 
 The [SwiftUI inspection app](examples/native-inspection/README.md) builds for the iOS Simulator SDK and stores photos and drafts locally. Camera capture and background recovery still need device testing. OpenClaw successfully discovered the skill metadata in an isolated offline workspace.

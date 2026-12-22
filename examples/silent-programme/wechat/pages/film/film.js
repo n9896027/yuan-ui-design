@@ -6,7 +6,7 @@ Page({
   onLoad(query) {
     const film = programme.films.find(item => item.id === query.id);
     if (!film) { this.setData({ status: '未找到该影片' }); return; }
-    this.setData({ film });
+    this.setData({ film: { ...film, venue: film.venue || programme.venue } });
     wx.setNavigationBarTitle({ title: film.title });
     try {
       this.setData({ favorite: favorites.read().includes(film.id) });

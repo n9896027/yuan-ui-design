@@ -33,7 +33,12 @@ async function checkReference(page) {
   await page.reload();
   assert.equal(await copy.inputValue(), old.a);
   await save.click();
+  assert.equal(await state(), 'saved');
+  assert.equal(await page.locator('#notice').innerText(), '已是最新保存');
   await page.reload();
+  assert.equal(await copy.inputValue(), old.a);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem(window.subtitlePersistence.storageKey))),
+    old, 'unchanged record survives without default values masking missing keys');
   assert.deepEqual(await store(), old, 'untouched save preserves existing data and extra fields');
 
   await select('b');
