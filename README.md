@@ -43,7 +43,7 @@ $yuan-ui-design 检查工单编辑页。手机上要能看清设备全名、编�
 | 原生 App 怎样保存巡检记录 | 打开 [SwiftUI 巡检工程](examples/native-inspection/README.md)。iOS SDK 已编译出 App 包，真机相机与后台恢复待验。 |
 | 滚动叙事和动效回退是否真实 | 打开[滚动组合基准](benchmarks/motion-composition/index.html)，滚动三个语义断点，切换 Reduced Motion，再用键盘到达主动作。[配方与验收](skills/yuan-ui-design/references/motion-composition.md) |
 | 组件是否能直接复制 | 打开[无框架组件样例](examples/yuan-ui-components/index.html)，检查滚动步骤、CTA、shader 静态回退和页脚回链。[组件契约](skills/yuan-ui-design/references/component-library.md) |
-| 真实网页与产品 3D 案例 | 打开[2.7 案例组](benchmarks/yuan-2.7-cases/README.md)，分别验证研究长页与 3D 配置器的主动作和移动布局。 |
+| 真实网页与产品 3D 案例 | 打开[2.7 案例组](benchmarks/yuan-2.7-cases/README.md)，分别验证研究长页与配置器静态回退的主动作和移动布局。 |
 
 2.7 在这些规范上增加可复制组件和真实案例，涵盖网页长页、Web App 状态、产品 3D 回退以及移动端验收。[组件库](skills/yuan-ui-design/references/component-library.md) · [2.7 案例](benchmarks/yuan-2.7-cases/README.md) · [来源清单](skills/yuan-ui-design/references/source-manifest.md)
 
