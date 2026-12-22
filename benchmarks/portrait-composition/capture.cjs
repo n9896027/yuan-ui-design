@@ -88,6 +88,7 @@ async function capture(browser, candidate, out) {
     }
     for (const { name, width } of sizes) {
       assert.equal(measurements[name].pageWidth, width);
+      assert.ok(measurements[name].photos.length > 0);
       assert.ok(measurements[name].photos.every(photo => photo.loaded));
     }
     assert.deepEqual(errors, []);
@@ -123,6 +124,9 @@ async function main() {
   try {
     const results = { chromium: browser.version(), candidates: {} };
     for (const candidate of candidates) results.candidates[candidate] = await capture(browser, candidate, out);
+    assert.equal(Object.keys(results.candidates).length, 3);
+    assert.equal(sizes.length, 3);
+    console.log('PASS three portraits across three surfaces');
     await writeFile(path.join(out, 'measurements-abc.json'), JSON.stringify(results, null, 2) + '\n');
   } finally {
     await browser.close();

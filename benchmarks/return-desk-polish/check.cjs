@@ -52,7 +52,7 @@ async function main() {
       result.trials[variant] = await inspect(browser, variant, out);
     }
     await writeFile(path.join(out, 'check.json'), JSON.stringify(result, null, 2) + '\n');
-    console.log('Verified layout, keyboard check-in, undo and reload for three versions');
+    console.log('PASS layout, keyboard check-in, undo and reload for three versions');
   } finally {
     await browser.close();
   }

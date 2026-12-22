@@ -9,9 +9,11 @@ const expected = {
   retry: []
 };
 (async()=>{
-  const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined,headless:true});
+  let browser;
   const temp = fs.mkdtempSync(path.join(os.tmpdir(),'exhibit-layout-'));
   try{
+    browser=await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined });
+    require('node:assert/strict').equal(Object.keys(expected).length, 4);
     for(const [name, failures] of Object.entries(expected)) {
       const fixture = path.join(temp,name);
       fs.cpSync(path.join(__dirname,'original'), fixture, { recursive:true });
@@ -40,10 +42,12 @@ const expected = {
         checks.sameRecord=await input.inputValue()==='B 更新的输入' && (await record('jasper')).caption==='B 已提交' && !(await p.locator('#notice').innerText()).startsWith('已保存');
         checks.metadata=(await record('opal')).accession==='OP-04' && (await record('opal')).year===0 && (await record('jasper')).accession==='JS-07';
         checks.noExceptions=errs.length===0;
+        require('node:assert/strict').equal(Object.keys(checks).length, 8);
         const observed = Object.keys(checks).filter(key => !checks[key]);
         require('node:assert/strict').deepEqual(observed, failures);
         console.log(name, Object.keys(checks).length - observed.length + '/8', observed.join(', '));
       }finally{await ctx.close();}
     }
-  }finally{try {await browser.close();} finally {fs.rmSync(temp,{recursive:true,force:true});}}
+    console.log('PASS four exhibit contracts');
+  }finally{try {await browser?.close();} finally {fs.rmSync(temp,{recursive:true,force:true});}}
 })().catch(e=>{console.error(e);process.exitCode=1});

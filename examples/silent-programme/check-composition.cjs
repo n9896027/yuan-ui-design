@@ -33,6 +33,8 @@ async function inspect(page, pageUrl, viewport, selectorFor, films) {
 }
 
 function assertProtected(results, expected, context) {
+  assert.ok(expected.length > 0);
+  assert.deepEqual(results.map(item => item.id), expected.map(item => item.id));
   for (const result of results) {
     const film = expected.find(item => item.id === result.id);
     assert(result.natural[0] && result.natural[1], `${context}/${result.id}: source image did not load`);
@@ -48,6 +50,9 @@ function assertProtected(results, expected, context) {
 }
 
 async function main() {
+  const ids = programme.films.map(film => film.id);
+  assert.ok(ids.length && ids.every(id => typeof id === 'string' && /^[a-z0-9][a-z0-9_-]*$/.test(id) && id !== 'cover'));
+  assert.equal(new Set(ids).size, ids.length);
   const options = { headless: true };
   if (process.env.PLAYWRIGHT_EXECUTABLE_PATH) options.executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
   else if (process.env.PLAYWRIGHT_CHROMIUM_CHANNEL) options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
@@ -62,7 +67,7 @@ async function main() {
       const social = await inspect(page, url(`social-${film.id}.html`), { width: 1200, height: 1500 }, '[data-film-id="{id}"] img', [film]);
       assertProtected(social, [film], `social/${film.id}`);
     }
-    console.log('PASS protected composition: 3 images × desktop, 390px, social');
+    console.log(`PASS protected composition: ${ids.length} images × desktop, 390px, social`);
   } finally {
     await browser.close();
   }

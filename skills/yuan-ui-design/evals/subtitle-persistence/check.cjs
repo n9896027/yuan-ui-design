@@ -97,7 +97,7 @@ async function witnessBroken(page) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined });
   try {
     await withPage(browser, 'regression-broken.html', witnessBroken);
     console.log('WITNESS initial data loss and stale receipt reproduced');

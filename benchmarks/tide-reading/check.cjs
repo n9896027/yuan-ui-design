@@ -234,12 +234,14 @@ async function main() {
   try {
     const reports = [];
     for (const variant of Object.keys(variants)) reports.push(await inspectVariant(browser, variant));
+    assert.equal(reports.length, 3);
     await writeFile(path.join(output, 'check-tide.json'), JSON.stringify({ chromium: browser.version(), reports }, null, 2) + '\n');
     for (const report of reports) {
       console.log(report.variant + ': ' + (report.pass ? 'PASS' : 'FAIL'));
       for (const issue of [...report.desktop.issues, ...report.mobile.issues]) console.error(issue);
     }
-    if (reports.some(report => !report.pass)) process.exitCode = 1;
+    assert.ok(reports.every(report => report.pass));
+    console.log('PASS three tide variants');
   } finally {
     await browser.close();
   }

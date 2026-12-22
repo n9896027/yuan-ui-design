@@ -11,6 +11,8 @@ spec.loader.exec_module(renderer)
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Assertions must be enabled")
     image = ROOT / "examples/silent-programme/assets/garden.jpg"
     right_top = {
         "id": "right-top", "composition": {

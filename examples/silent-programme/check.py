@@ -2,6 +2,7 @@
 """Check the released programme's editable slides, source data and rendered assets."""
 from hashlib import sha256
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -17,6 +18,10 @@ def check():
     data = json.loads((ROOT / "programme.json").read_text())
     manifest = json.loads((OUT / "manifest.json").read_text())
     slots = [{key: film[key] for key in ("id", "time", "end")} for film in data["films"]]
+    ids = [film["id"] for film in slots]
+    if (not ids or not all(isinstance(i, str) and re.fullmatch("[a-z0-9][a-z0-9_-]*", i) for i in ids)
+            or "cover" in ids or len(set(ids)) != len(ids)):
+        raise ValueError("Expected unique, portable film IDs")
     if manifest["times"] != slots:
         raise ValueError("Schedule in export differs from programme.json")
     with ZipFile(OUT / "programme.pptx") as deck:
@@ -55,6 +60,8 @@ def check():
         stream = json.loads(raw)["streams"][0]
         if int(stream["nb_frames"]) != expected_frames or stream["r_frame_rate"] != "24/1":
             raise ValueError("Video frame count or rate differs from the editable timeline")
+    else:
+        print("SKIP video frame and rate inspection (ffprobe unavailable)")
     print(f"PASS editable slides and showtimes for {len(slots)} films; {len(expected)} rendered assets match")
 
 

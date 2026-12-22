@@ -68,7 +68,7 @@ async function main() {
   } finally {
     await browser.close();
   }
-  console.log('yuan-ui-components: PASS');
+  console.log('PASS yuan-ui-components');
 }
 
 main().catch(error => {

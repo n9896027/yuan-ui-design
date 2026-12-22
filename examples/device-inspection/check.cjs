@@ -13,6 +13,7 @@ async function inspect(context, viewport) {
     await page.goto(url);
     assert.equal(await page.locator('#photo').evaluate(image => image.naturalWidth), 1480);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(parts.length, 3);
     for (const [key, expected] of parts) {
       const hotspot = page.locator('.hotspot[data-part="' + key + '"]');
       await hotspot.click();
@@ -26,7 +27,7 @@ async function inspect(context, viewport) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL || undefined });
   try {
     const context = await browser.newContext({ offline: true });
     try {

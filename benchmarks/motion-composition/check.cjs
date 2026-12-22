@@ -49,5 +49,6 @@ async function run() {
   } finally { await browser.close(); }
   if (!report.desktop.pass || !report.mobile.pass || !report.reducedMotion.pass) throw new Error(JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
+  console.log('PASS motion composition');
 }
 run().catch(error => { console.error(error.stack || error); process.exitCode = 1; });
