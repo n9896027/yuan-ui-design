@@ -44,6 +44,7 @@ class ReviewTest(unittest.TestCase):
         html = self.output.read_text(encoding="utf-8")
         self.assertNotIn(str(self.directory), html)
         self.assertIn("&lt;草稿&gt;", html)
+        self.assertIn("8.5 / 10", html)
         pictures = Pictures()
         pictures.feed(html)
         colors = set()

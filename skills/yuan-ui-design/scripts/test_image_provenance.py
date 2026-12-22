@@ -102,7 +102,7 @@ class ImageProvenanceTests(unittest.TestCase):
             self.assertFalse(dest.exists())
 
     def test_portable_source_ids(self):
-        for ref in ["C:\\sample.png", "file:///tmp/sample.png", "%2Ftmp%2Fsample.png", "../sample.png", "~/sample.png"]:
+        for ref in ["C:\\sample.png", Path("sample.png").resolve().as_uri(), "%2Ftmp%2Fsample.png", "../sample.png", "~/sample.png"]:
             with self.subTest(ref=ref), self.assertRaisesRegex(tool.ImageToolError, "portable"):
                 tool.main(["import-local", "--source", "input", "--dest", "unused-output.png",
                            "--source-reference", ref, "--rights-note", "test", "--subject", "test",

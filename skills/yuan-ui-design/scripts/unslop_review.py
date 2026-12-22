@@ -100,6 +100,7 @@ def page(title: str, pairs: list[tuple[str, bytes, bytes, int, int]]) -> str:
     <input id="layout-split" name="layout" type="radio"><label for="layout-split">并排查看</label>
   </div>
   <div class="review">{sections}</div>
+  <p>如需评分，按指标逐项记录画面依据与 10 分制分数，保留一位小数（如 8.5 / 10）。证据不足时注明原因。</p>
 </main>
 </html>
 """

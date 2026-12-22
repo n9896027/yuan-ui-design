@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 
 const validText = value => typeof value === 'string' && value.trim().length > 0;
 function validate(report) {
+  assert.deepEqual(Object.keys(report).sort(), ['criteria', 'ratings', 'reviewer', 'task', 'variants']);
   const { task, reviewer, variants, criteria, ratings } = report;
   assert.ok(validText(task) && validText(reviewer), 'task and reviewer required');
   for (const labels of [variants, criteria]) {
