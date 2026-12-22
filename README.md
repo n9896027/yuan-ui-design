@@ -6,6 +6,8 @@
 
 ![Yuan-UI-design 的产品界面案例，取自仓库中的实际样例](docs/media/overview.png)
 
+开发版要求在修改产品 UI 代码前，先交付现役基线与 3–4 个候选的[离线画板](skills/yuan-ui-design/templates/variant-board.html)。参见[暖宣纸令牌和校验方法](skills/yuan-ui-design/references/variant-board.md)。
+
 ## 安装到 Codex
 
 下面的安装链接固定到公开的 **2.4.0**。本开发分支提供 **2.7.0-dev.2**，下载当前分支后可按下方步骤手动安装。

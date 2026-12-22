@@ -7,7 +7,7 @@
 | 借鉴的方法 | 本机落点与适用边界 |
 |---|---|
 | [参考的问题/机制/表达分层](https://github.com/alchaincyf/huashu-design/blob/59065698ad63f87ea1532c126c87f488d4f93fd6/references/directions.md) | visual-quality 的参考提炼：实际查看来源、说明采用关系、从自身内容重做表达；没有测量不编数值。 |
-| [可见方向与内容形成的 form](https://github.com/alchaincyf/huashu-design/blob/59065698ad63f87ea1532c126c87f488d4f93fd6/references/directions.md) | 仅高视觉新建/骨架重做，用同内容与相近素材完成度比较代表画面；保留本机 2–3 轻量方向与现有授权，不强制三套完整实现。 |
+| [可见方向与内容形成的 form](https://github.com/alchaincyf/huashu-design/blob/59065698ad63f87ea1532c126c87f488d4f93fd6/references/directions.md) | 用同内容与相近素材完成度比较代表画面。按[2.7 画板规范](variant-board.md)先交付现役基线与 3–4 个变体，选定后实现。 |
 | [关键素材前置](https://github.com/alchaincyf/huashu-design/blob/59065698ad63f87ea1532c126c87f488d4f93fd6/references/materials.md) | 区分内容证据、解释与装饰，确认必要素材再定骨架；不强加图片，不把生成替身当具体真实对象。 |
 | [内容/语言驱动的排印](https://github.com/alchaincyf/huashu-design/blob/59065698ad63f87ea1532c126c87f488d4f93fd6/references/typography.md) | 阅读类型、语言、行长/行高先于字体选择；检查中文混排与字体回退，沿用已有设计系统。 |
 | [逐屏批评与保留有效决定](https://github.com/alchaincyf/huashu-design/blob/59065698ad63f87ea1532c126c87f488d4f93fd6/references/polish-loop.md) | 查看实际视口/关键区段，先结构和素材再细节；按真实缺陷迭代，不强制轮数或日志文件。 |

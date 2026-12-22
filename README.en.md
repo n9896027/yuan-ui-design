@@ -6,6 +6,8 @@ A Codex skill for designing and repairing product interfaces. Give it a product 
 
 ![A selection of interfaces from the Yuan-UI-design case library](docs/media/overview.png)
 
+Before editing product UI code, the development skill requires an [offline HTML board](skills/yuan-ui-design/templates/variant-board.html) with the current baseline and 3–4 alternatives. See the [paper palette and checks](skills/yuan-ui-design/references/variant-board.md).
+
 ## Install in Codex
 
 The command below installs the public **2.4.0** snapshot. This development branch contains **2.7.0-dev.2**. To install it locally, copy `skills/yuan-ui-design` from the current checkout into your Codex skills directory. Check for local edits before replacing an existing installation.

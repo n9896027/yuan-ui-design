@@ -38,6 +38,8 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           PLAYWRIGHT_SKIP_BROWSER_GC=1 npx --no-install playwright install --with-deps chromium
+      - name: Verify offline variants and both paper themes
+        run: python3 scripts/require-results.py script npm run test:variant-board
       - name: Exercise historical data and delayed saves
         run: python3 scripts/require-results.py script npm run test:editor
       - name: Exercise named repair states, retry and reload

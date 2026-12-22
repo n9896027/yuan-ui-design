@@ -16,10 +16,12 @@ v2.7.0-dev.1 核对于 2026-12-02。把 2.6 的滚动、shader、页脚和 CTA �
 
 ## v2.7 本地组件与案例
 
+[画板与暖宣纸](variant-board.md)是本技能的设计规则，示例和令牌随技能分发。
+
 - [组件实现](../../../components/yuan-ui/README.md)、[组件样例](../../../examples/yuan-ui-components/index.html) 与 [组件契约](component-library.md)：核对 2026-12-02。包含 `yuan-scroll-steps`、`yuan-cta`、`yuan-footer` 和 `yuan-shader-surface`。shader surface 提供 WebGL2、DPR 上限、离屏/后台暂停、Reduced Motion 和静态回退，桌面、390px 移动、forced colors 与强制回退在本机 Chromium 中验证。
 - [网页长页案例](../../../benchmarks/yuan-2.7-cases/web-reading/index.html) 与 [产品 3D 案例](../../../benchmarks/yuan-2.7-cases/product-3d/index.html)：核对 2026-12-02。两个页面离线运行，分别覆盖滚动语义、CTA、页脚、3D 标注回退、配置保存状态和 390px 移动布局。它们是 `local-runtime` 证据，不证明生产 API、真实 GPU 性能或原生生命周期。
 
-v2.6.0-dev.1 核对于 2026-12-02。新增滚动/动效/shader 配方、单组件与 section 契约、页脚/CTA 评审和真实产品风格提炼边界。ScrollTide 页面当前公开计数会变化，不能把用户曾看到的 600+ prompts / 200+ components 当作当前事实；本轮只记录页面结构和可迁移方法。
+v2.6.0-dev.1 核对于 2026-12-02。新增滚动/动效/shader 配方、单组件与 section 契约、页脚/CTA 评审和真实产品风格提炼边界。ScrollTide 的公开计数会变化，此处仅记录页面结构和可迁移方法。
 
 ## v2.6 参考库核对
 

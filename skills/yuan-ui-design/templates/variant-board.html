@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>外壳与接口 · 四种核对方式</title>
+<style id="warm-paper">
+:root {
+  color-scheme: light;
+  --paper: #F4F1EA;
+  --card: #FFFFFF;
+  --line: #DED9D0;
+  --ink: #28231D;
+  --muted: #665F55;
+  --brick: #A33321;
+  --amber: #865300;
+  --jade: #12634C;
+  --liner: #FAF6EC;
+}
+:root[data-theme="dark"], :root:has(#dark:checked) {
+  color-scheme: dark;
+  --paper: #121110;
+  --card: #201E1B;
+  --line: #514C43;
+  --ink: #F4F1EA;
+  --muted: #C4BAAC;
+  --brick: #FF9981;
+  --amber: #F1BA65;
+  --jade: #78D5AF;
+}
+body { background: var(--paper); color: var(--ink); }
+.paper-card { background: var(--card); border: 1px solid var(--line); }
+.vector-paper {
+  background: var(--liner);
+  color: #302C25;
+  padding: 12px;
+  margin: 0;
+  color-scheme: light;
+}
+.vector-paper svg { display: block; width: 100%; height: auto; }
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1560px; margin: auto; padding: clamp(16px, 3vw, 48px); }
+header, .row, .switch { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.switch { min-height: 48px; cursor: pointer; gap: 8px; }
+input { width: 22px; height: 22px; margin: 0; accent-color: var(--jade); }
+input:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+h1, h2, p, dl, dd, ol { margin: 0; }
+h1 { font: 600 clamp(28px, 4vw, 56px)/1.25 ui-serif, serif; }
+h2 { font-size: 20px; }
+small, dt, .note { color: var(--muted); font-size: 14px; }
+.kicker, b { color: var(--brick); font: 600 14px/1.5 ui-monospace, monospace; }
+.kicker { letter-spacing: .16em; margin-bottom: 8px; }
+[data-baseline] { margin: 24px 0; padding: 16px 0; border-block: 1px solid var(--line); }
+[data-baseline] .row { justify-content: start; gap: 10px 24px; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+article { min-width: 0; padding: clamp(14px, 1.4vw, 24px); display: flex; flex-direction: column; gap: 18px; }
+article h2 { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+article h2 b { margin-right: 10px; }
+p.note { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; }
+dd { font-size: 24px; font-weight: 600; }
+dl, ol { display: grid; gap: 14px; }
+dt { border-bottom: 1px solid var(--line); }
+ol { padding-left: 26px; }
+li::marker, .pending { color: var(--amber); }
+.ok { color: var(--jade); }
+table { width: 100%; text-align: center; font-size: 14px; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.selected { outline: 2px solid var(--jade); outline-offset: -2px; font-weight: 700; }
+strong { display: block; font-size: 22px; }
+footer { margin-top: 24px; }
+@media (max-width: 1100px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .board { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><p class="kicker">接口配置　/　01</p><h1>保存前，先核对什么？</h1></div>
+  <label class="switch"><input type="checkbox" id="dark">暗色模式</label>
+</header>
+<section data-baseline="product-3d" aria-labelledby="current">
+  <div class="row"><h2 id="current">现役基线</h2><span>设备预览　→　外壳　橄榄绿　→　接口　USB-C</span><span class="pending">尚未保存</span></div>
+  <p class="note">取自离线配置页的初始状态，按原操作顺序缩排。预览同时标出 USB-C 与 HDMI 1，需回到表单确认选择。</p>
+</section>
+<div class="board">
+  <article class="paper-card" data-variant="receipt">
+    <h2><b>A</b>按清单复核</h2>
+    <dl><div><dt>外壳</dt><dd>橄榄绿</dd></div><div><dt>接口</dt><dd>USB-C</dd></div></dl>
+    <div class="row"><span class="ok">组合可用</span><span class="pending">尚未保存</span></div>
+    <p class="note">适合已知型号的用户。两项选择可直接读回，接口位置需要另查。</p>
+  </article>
+  <article class="paper-card" data-variant="drawing">
+    <h2><b>B</b>按位置辨认</h2>
+    <figure class="vector-paper">
+      <svg viewBox="0 0 240 152" role="img" aria-label="橄榄绿外壳示意，左侧 USB-C 已选，右侧 HDMI 1">
+        <g stroke="currentColor" stroke-width="2" fill="none">
+          <rect x="9" y="20" width="222" height="72" rx="12" fill="#DFE2CE"/>
+          <circle cx="22" cy="32" r="3"/><circle cx="218" cy="32" r="3"/>
+          <rect x="40" y="46" width="52" height="20" rx="10" fill="#12634C"/>
+          <path d="M52 56h28" stroke="#FFFFFF"/>
+          <path d="M137 44h64v14l-9 10h-46l-9-10Z M66 72v42 M169 72v42"/>
+        </g>
+        <g fill="currentColor" font-family="monospace" font-size="16" text-anchor="middle">
+          <text x="66" y="134">USB-C</text><text x="169" y="134">HDMI 1</text>
+        </g>
+      </svg>
+    </figure>
+    <p>橄榄绿 · 左侧 USB-C <br><span class="ok">组合可用</span>　<span class="pending">尚未保存</span></p>
+    <p class="note">适合对照实物识别。需维护每款外壳对应的准确图纸。</p>
+  </article>
+  <article class="paper-card" data-variant="matrix">
+    <h2><b>C</b>按兼容性比较</h2>
+    <table>
+      <thead><tr><th>外壳</th><th>USB-C</th><th>HDMI 1</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">橄榄绿</th><td class="selected ok">已选</td><td>可用</td></tr>
+        <tr><th scope="row">砂岩白</th><td>可用</td><td><b>冲突</b></td></tr>
+      </tbody>
+    </table>
+    <p class="pending">尚未保存</p>
+    <p class="note">适合频繁换配。四种组合一眼可比，型号增多后需要筛选。</p>
+  </article>
+  <article class="paper-card" data-variant="sequence">
+    <h2><b>D</b>按步骤确认</h2>
+    <ol><li>选择外壳<strong>橄榄绿</strong></li>
+      <li>确认接口<strong>USB-C</strong><span class="ok">组合可用</span></li>
+      <li class="pending">保存到本机<br>尚未保存</li></ol>
+    <p class="note">适合首次配置。下一步清楚，来回对照多个组合会更慢。</p>
+  </article>
+</div>
+<footer class="note">静态原型 · 四版使用相同选择。兼容性为示例规则，保存与恢复需在实现后验证。</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  --paper: #F4F1EA;
+  --card: #FFFFFF;
+  --line: #DED9D0;
+  --ink: #28231D;
+  --muted: #665F55;
+  --brick: #A33321;
+  --amber: #865300;
+  --jade: #12634C;
+  --liner: #FAF6EC;
+}
+:root[data-theme="dark"], :root:has(#dark:checked) {
+  color-scheme: dark;
+  --paper: #121110;
+  --card: #201E1B;
+  --line: #514C43;
+  --ink: #F4F1EA;
+  --muted: #C4BAAC;
+  --brick: #FF9981;
+  --amber: #F1BA65;
+  --jade: #78D5AF;
+}
+body { background: var(--paper); color: var(--ink); }
+.paper-card { background: var(--card); border: 1px solid var(--line); }
+.vector-paper {
+  background: var(--liner);
+  color: #302C25;
+  padding: 12px;
+  margin: 0;
+  color-scheme: light;
+}
+.vector-paper svg { display: block; width: 100%; height: auto; }
