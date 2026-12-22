@@ -44,7 +44,7 @@ Yuan-UI-design 学习可公开复用的产品设计方法，视觉方向来自�
 - 要做平台验收、状态矩阵或正式质量声明：读 [references/verification.md](references/verification.md)。
 - 任务明确属于天枢：额外读 [references/tianshu-adapter.md](references/tianshu-adapter.md)；其他项目不要加载。
 - 维护本 skill 或需要核对规范时：读 [references/source-manifest.md](references/source-manifest.md)。
-- 修改本 skill、比较版本或维护固定任务时：读 [references/skill-evaluation.md](references/skill-evaluation.md)；评测任务在 [evals/tasks.json](evals/tasks.json)。
+- 修改本 skill、比较版本或维护固定任务时：读 [references/skill-evaluation.md](references/skill-evaluation.md)。评测与盲审统一使用[10 分制](references/review-scores.md)，保留一位小数，如 `8.5 / 10`。评测任务在 [evals/tasks.json](evals/tasks.json)。
 
 ## 权限与边界
 

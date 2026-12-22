@@ -1,0 +1,38 @@
+{
+  "task": "示例 · 配置复核",
+  "reviewer": "Agent 01",
+  "variants": [
+    "A",
+    "B"
+  ],
+  "criteria": [
+    "选择可辨",
+    "保存状态"
+  ],
+  "ratings": [
+    {
+      "variant": "A",
+      "criterion": "选择可辨",
+      "score": "8.5 / 10",
+      "evidence": "375px 截图中两项选择均在标题下方。"
+    },
+    {
+      "variant": "A",
+      "criterion": "保存状态",
+      "score": "7.0 / 10",
+      "evidence": "未保存说明与操作之间隔着预览图。"
+    },
+    {
+      "variant": "B",
+      "criterion": "选择可辨",
+      "score": "8.0 / 10",
+      "evidence": "表格有选中描边，仍需跨行查看列名。"
+    },
+    {
+      "variant": "B",
+      "criterion": "保存状态",
+      "score": null,
+      "evidence": "缺少包含保存反馈的画面。"
+    }
+  ]
+}

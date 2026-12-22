@@ -11,3 +11,5 @@
 C 从 B 修订。选中 07:25 时，390 × 844 首屏同时看到 56 cm、65 cm、差值和两个判断按钮。写入失败时显示可见提示，保留当前判断并提供「重试保存」。测试分别验证了失败后刷新读回旧值，以及重试成功后刷新读回本次结果。C 经过诊断和改稿，无法用这份样例推断新版在陌生任务上的稳定优势。
 
 在仓库根目录安装锁定依赖与 Playwright Chromium 后，运行 `node benchmarks/tide-reading/check.cjs output/playwright/tide-reading`，可重跑三版并拍摄桌面及手机版面。
+
+复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

@@ -10,3 +10,5 @@
 | 修正后的调用方接回原存储 | 8/8 | 保存时读取完整记录，更新短注，保留原有替换语义 |
 
 在仓库根目录运行 `npm ci`、`npx --no-install playwright install chromium` 和 `npm run test:transfer`。脚本用四个独立离线上下文重组冻结的原稿和补丁，逐一核对失败项。这里的 8 项包括一项页面无异常检查。
+
+复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

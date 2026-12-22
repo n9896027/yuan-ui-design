@@ -2,7 +2,7 @@
 
 同一份北岸图书馆活动简报要求读者观察霍珀肖像中的眼镜、帽徽和胸前勋表。两位相互隔离的制作代理使用相同的模型配置，各自只获配一种设计技能、一张照片和相同的工具许可。每方均可在提交前自行核看一次三个画框，交一份首稿。外部素材及新生成图像预算为零，未限制排版方案，未计量实际推理 token。题目与评审标准在制作前确定。此题检验既有素材的编排，生成插画质量需另题验证。
 
-[任务原文](brief.md) · [预先确定的评审规则](rubric.md) · [A、B、C 九张截图并排查看](compare.html)
+[任务原文](brief.md) · [原评审维度与复评格式](rubric.md) · [A、B、C 九张截图并排查看](compare.html)
 
 ## 盲评结果
 
@@ -44,3 +44,5 @@ node benchmarks/portrait-composition/build-comparison.mjs output/playwright/port
 ```
 
 照片是 James S. Davis 为美国海军拍摄的格蕾丝·霍珀正式肖像，馆藏号 NH 96919-KN。本题使用 Matplotlib 随附的 512 × 600 版本。原始海军职务作品在美国为公有领域。两份输入逐字节相同。图书馆和活动为测试设定。[图像及权利说明](https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg) · [Matplotlib 图像文件](https://github.com/matplotlib/matplotlib/blob/v3.9.0/lib/matplotlib/mpl-data/sample_data/grace_hopper.jpg)
+
+复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

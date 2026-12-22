@@ -2,6 +2,7 @@
   "name": "yuan-ui-design-checks",
   "private": true,
   "scripts": {
+    "test:review": "node skills/yuan-ui-design/scripts/check-review.mjs --self-test",
     "test:variant-board": "node skills/yuan-ui-design/scripts/check-variant-board.mjs --self-test",
     "test:editor": "node skills/yuan-ui-design/evals/subtitle-persistence/check.cjs",
     "test:photo": "node examples/device-inspection/check.cjs",

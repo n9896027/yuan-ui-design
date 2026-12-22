@@ -14,3 +14,5 @@
 浏览器验证了两份改稿的键盘点交、刷新恢复、撤销及再次刷新。另查到 Yuan 的主计数会变，但页头写死了「本班待办 · 03 件」，点交一件后仍显示 03。评审看的是初始画面；这项状态不一致保留在盲测首稿中。一次任务和两位代理评审只支持这里记录的偏好。[操作结果](check.json)
 
 在仓库根目录安装锁定依赖和 Playwright Chromium 后，运行 `node benchmarks/return-desk-polish/check.cjs output/playwright/return-desk` 可重拍两种画幅并验证状态。
+
+复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。

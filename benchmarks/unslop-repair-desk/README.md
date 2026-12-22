@@ -10,3 +10,5 @@
 | 390 × 844 保存失败 | 两版各输入同一备注，触发示例的一次性保存失败。用编辑器顶部定位截图，确认提示、草稿和重试按钮仍在。重试后刷新，核对输入框与本机存储。 |
 
 [原始维修台](../../examples/repair-desk/index.html)与[相对原版的精修补丁](polish.patch)可用于复现。在仓库副本中运行 `git apply benchmarks/unslop-repair-desk/polish.patch`，即可打开并操作候选版。本例验证视觉修改后关键流程能否继续工作，未做真人偏好评审。
+
+复评按[10 分制契约](../../skills/yuan-ui-design/references/review-scores.md)逐项记录，如 `8.5 / 10`。已有偏好和操作检查保留原记录。
